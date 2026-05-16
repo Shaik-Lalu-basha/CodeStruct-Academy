@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes & Resources - CodeStruct Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #06b6d4;
+            --secondary-color: #8b5cf6;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --card-bg: #1e293b;
+            --text-dark: #ffffff;
+            --text-light: #cbd5e1;
+            --border-color: #334155;
+            --success-color: #10b981;
+        }
+        [data-theme="light"] {
+            --dark-bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border-color: #cbd5e1;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+        a { color: var(--primary-color); text-decoration: none; transition: color 0.3s; }
+        a:hover { color: var(--secondary-color); }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(15,23,42,0.97);
+            backdrop-filter: blur(12px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        .logo { display: flex; align-items: center; gap: 0.5rem; font-size: 1.4rem; font-weight: 800; color: var(--primary-color); }
+        .logo i { font-size: 1.8rem; }
+        .nav-menu { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+        .nav-menu a { color: var(--text-light); font-weight: 500; padding: 0.4rem 0; border-bottom: 2px solid transparent; transition: all 0.3s; }
+        .nav-menu a.active, .nav-menu a:hover { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+        .theme-toggle {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 0.4rem 0.7rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .theme-toggle:hover { background: var(--primary-color); color: var(--dark-bg); }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+        .hamburger span { width: 24px; height: 3px; background: var(--text-dark); border-radius: 3px; }
+
+        /* BREADCRUMB */
+        .breadcrumb {
+            background: var(--card-bg);
+            padding: 0.8rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-light);
+            max-width: 100%;
+        }
+
+        /* FLOATING BADGE */
+        .dev-badge {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            z-index: 998;
+            box-shadow: 0 6px 18px rgba(6,182,212,0.4);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            animation: floatBadge 3s ease-in-out infinite;
+        }
+        @keyframes floatBadge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+        /* CONTAINER */
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+        /* PAGE HEADER */
+        .page-header { text-align: center; padding: 3rem 0 2rem; }
+        .page-header h1 { font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .page-header p { color: var(--text-light); font-size: 1.1rem; margin-top: 0.5rem; }
+
+        /* NOTES CATEGORY */
+        .notes-category { margin: 2.5rem 0; }
+        .notes-category > h2 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        /* NOTES GRID */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .note-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: default;
+        }
+        .note-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 12px 28px rgba(6,182,212,0.18);
+        }
+        .note-icon { font-size: 2.6rem; margin-bottom: 0.9rem; }
+        .note-card h3 { color: var(--primary-color); margin-bottom: 0.5rem; font-size: 1.05rem; }
+        .note-card p { color: var(--text-light); font-size: 0.88rem; margin-bottom: 1.2rem; }
+
+        .btn-view {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1.2rem;
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-view:hover { background: var(--primary-color); color: #0f172a; }
+
+        /* QUICK REVISION */
+        .quick-revision { margin: 3rem 0; }
+        .quick-revision h2 { font-size: 1.4rem; color: var(--primary-color); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.6rem; }
+        .revision-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+        .revision-item {
+            background: var(--card-bg);
+            padding: 1.4rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+        .revision-item h4 { color: var(--primary-color); margin-bottom: 0.9rem; }
+        .revision-item ul { margin-left: 1.3rem; }
+        .revision-item li { color: var(--text-light); font-size: 0.88rem; margin-bottom: 0.45rem; }
+
+        /* FOOTER */
+        .footer { background: rgba(15,23,42,0.97); padding: 3rem 2rem 1rem; border-top: 1px solid var(--border-color); }
+        .footer-content { max-width: 1200px; margin: 0 auto 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+        .footer-section h3, .footer-section h4 { color: var(--primary-color); margin-bottom: 0.8rem; }
+        .footer-section p { color: var(--text-light); font-size: 0.9rem; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 0.4rem; }
+        .social-links { display: flex; gap: 0.8rem; }
+        .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; background: var(--card-bg); border: 2px solid var(--border-color); border-radius: 50%; color: var(--primary-color); transition: all 0.3s; }
+        .social-links a:hover { background: var(--primary-color); color: #0f172a; transform: translateY(-3px); }
+        .footer-bottom { border-top: 1px solid var(--border-color); padding-top: 1.5rem; text-align: center; }
+        .developer-credit { background: rgba(6,182,212,0.05); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--primary-color); }
+        .developer-credit p { color: var(--text-light); font-size: 0.88rem; }
+        .developer-name {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        /* ===================== MODAL ===================== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            backdrop-filter: blur(6px);
+            animation: fadeIn 0.25s ease;
+        }
+        .modal-overlay.active { display: flex; }
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+        .modal-box {
+            background: var(--card-bg);
+            border: 1px solid var(--primary-color);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 960px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 60px rgba(6,182,212,0.25);
+            animation: slideUp 0.3s cubic-bezier(0.34,1.56,0.64,1);
+            overflow: hidden;
+        }
+        @keyframes slideUp { from{transform:translateY(40px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+        /* MODAL HEADER */
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 1.6rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+            background: rgba(6,182,212,0.06);
+        }
+        .modal-header-left { display: flex; align-items: center; gap: 0.8rem; }
+        .modal-title { font-size: 1.1rem; font-weight: 700; color: var(--primary-color); }
+        .modal-type-badge {
+            font-size: 0.72rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .modal-type-badge.pdf { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+        .modal-type-badge.image { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+        .modal-type-badge.notes { background: rgba(6,182,212,0.15); color: var(--primary-color); border: 1px solid rgba(6,182,212,0.3); }
+
+        .modal-close-btn {
+            background: rgba(239,68,68,0.1);
+            border: 1px solid rgba(239,68,68,0.3);
+            color: #f87171;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .modal-close-btn:hover { background: #ef4444; color: white; }
+
+        /* MODAL TOOLBAR (for image/pdf) */
+        .modal-toolbar {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.7rem 1.2rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+            flex-wrap: wrap;
+            background: var(--dark-bg);
+        }
+        .modal-toolbar.visible { display: flex; }
+        .tool-btn {
+            background: rgba(6,182,212,0.1);
+            border: 1px solid rgba(6,182,212,0.3);
+            color: var(--primary-color);
+            padding: 0.38rem 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s;
+        }
+        .tool-btn:hover { background: var(--primary-color); color: #0f172a; }
+        .tool-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .page-indicator { color: var(--text-light); font-size: 0.82rem; padding: 0 0.6rem; }
+
+        /* MODAL BODY */
+        .modal-body {
+            flex: 1;
+            overflow: auto;
+            padding: 1.2rem;
+            position: relative;
+        }
+
+        /* PDF VIEWER */
+        .pdf-viewer-wrap {
+            display: none;
+            width: 100%;
+            height: 100%;
+            min-height: 65vh;
+        }
+        .pdf-viewer-wrap.active { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+        .pdf-viewer-wrap iframe {
+            width: 100%;
+            height: 65vh;
+            border: none;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        /* IMAGE VIEWER */
+        .image-viewer-wrap {
+            display: none;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+            min-height: 55vh;
+        }
+        .image-viewer-wrap.active { display: flex; }
+        .image-viewer-inner { position: relative; overflow: hidden; cursor: zoom-in; }
+        .image-viewer-inner img {
+            max-width: 100%;
+            max-height: 65vh;
+            border-radius: 8px;
+            display: block;
+            transition: transform 0.3s ease;
+            transform-origin: center center;
+        }
+
+        /* NOTES VIEWER */
+        .notes-viewer-wrap {
+            display: none;
+        }
+        .notes-viewer-wrap.active { display: block; }
+
+        .notes-content {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        .notes-content h2 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin: 1.5rem 0 0.8rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .notes-content h3 { color: var(--text-dark); font-size: 1.1rem; margin: 1.2rem 0 0.5rem; }
+        .notes-content p { margin-bottom: 0.9rem; }
+        .notes-content ul, .notes-content ol { margin: 0.6rem 0 0.9rem 1.6rem; }
+        .notes-content li { margin-bottom: 0.4rem; }
+        .notes-content pre {
+            background: rgba(0,0,0,0.5);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border: 1px solid var(--border-color);
+        }
+        .notes-content code {
+            font-family: 'Courier New', monospace;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+        .notes-content .inline-code {
+            background: rgba(6,182,212,0.1);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: var(--primary-color);
+            font-size: 0.88rem;
+        }
+        .notes-content table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        .notes-content th { background: var(--primary-color); color: #0f172a; padding: 0.7rem; text-align: left; }
+        .notes-content td { padding: 0.7rem; border-bottom: 1px solid var(--border-color); }
+        .notes-content tr:hover { background: rgba(6,182,212,0.05); }
+        .notes-content .highlight-box {
+            background: rgba(6,182,212,0.08);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+        .notes-content .warn-box {
+            background: rgba(245,158,11,0.1);
+            border-left: 4px solid #f59e0b;
+            padding: 1rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        /* MULTI-IMAGE GALLERY */
+        .image-gallery {
+            display: none;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+        .image-gallery.active { display: flex; }
+        .gallery-thumb {
+            width: 100px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .gallery-thumb:hover, .gallery-thumb.selected { border-color: var(--primary-color); }
+
+        /* LOADING */
+        .modal-loading {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+            gap: 1rem;
+        }
+        .modal-loading.active { display: flex; }
+        .spinner {
+            width: 40px; height: 40px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to{transform:rotate(360deg)} }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-menu { display: none; position: absolute; top: 64px; left: 0; right: 0; background: #0f172a; flex-direction: column; padding: 1.5rem; gap: 1rem; border-bottom: 1px solid var(--border-color); }
+            .nav-menu.active { display: flex; }
+            .modal-box { max-height: 95vh; }
+            .pdf-viewer-wrap iframe { height: 55vh; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            <span>CodeStruct Academy</span>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="c-programming.html">C Programming</a></li>
+            <li><a href="data-structures.html">Data Structures</a></li>
+            <li><a href="notes.html" class="active">Notes</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme"><i class="fas fa-moon" id="themeIcon"></i></button></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Floating Badge -->
+<div class="dev-badge"><i class="fas fa-code"></i> Developed by SHAIK LALU BASHA</div>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+    <a href="index.html">Home</a> / <span>Notes</span>
+</div>
+
+<div class="container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1><i class="fas fa-book"></i> Study Notes & Resources</h1>
+        <p>View comprehensive study materials right here — no downloads needed</p>
+    </div>
+
+    <!-- ===== C PROGRAMMING NOTES ===== -->
+    <div class="notes-category">
+        <h2><i class="fas fa-code"></i> C Programming Notes</h2>
+        <div class="notes-grid">
+
+            <div class="note-card">
+                <div class="note-icon">📝</div>
+                <h3>Basics & Syntax</h3>
+                <p>Variables, data types, operators, and basic syntax</p>
+                <button class="btn-view" onclick="openNotes('c-basics', 'Basics & Syntax')">
+                    <i class="fas fa-eye"></i> View Notes
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">🔄</div>
+                <h3>Control Flow</h3>
+                <p>If-else, loops, switch statements with examples</p>
+                <button class="btn-view" onclick="openNotes('c-control-flow', 'Control Flow')">
+                    <i class="fas fa-eye"></i> View Notes
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">📚</div>
+                <h3>Functions & Arrays</h3>
+                <p>Function declarations, recursion, array operations</p>
+                <button class="btn-view" onclick="openNotes('c-functions-arrays', 'Functions & Arrays')">
+                    <i class="fas fa-eye"></i> View Notes
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">🔗</div>
+                <h3>Pointers & Strings</h3>
+                <p>Pointer basics, string manipulation, dynamic memory</p>
+                <!-- EXAMPLE: PDF file -->
+                <button class="btn-view" onclick="openPDF('Lalu_Bahsa_Resume[1].pdf', 'Pointers & Strings')">
+                    <i class="fas fa-file-pdf"></i> View PDF
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">📦</div>
+                <h3>Structures & Files</h3>
+                <p>Structures, unions, file I/O operations</p>
+                <!-- EXAMPLE: Image -->
+                <button class="btn-view" onclick="openImage(['notes/structures-overview.png'], 'Structures & Files')">
+                    <i class="fas fa-image"></i> View Image
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">❓</div>
+                <h3>Interview Questions</h3>
+                <p>50+ frequently asked C interview questions with answers</p>
+                <button class="btn-view" onclick="openNotes('c-interview', 'Interview Questions')">
+                    <i class="fas fa-eye"></i> View Notes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DATA STRUCTURES NOTES ===== -->
+    <div class="notes-category">
+        <h2><i class="fas fa-sitemap"></i> Data Structures Notes</h2>
+        <div class="notes-grid">
+
+            <div class="note-card">
+                <div class="note-icon">📋</div>
+                <h3>Arrays & Lists</h3>
+                <p>Array operations, linked lists, circular lists</p>
+                <button class="btn-view" onclick="openNotes('ds-arrays', 'Arrays & Lists')">
+                    <i class="fas fa-eye"></i> View Notes
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">📚</div>
+                <h3>Stack & Queue</h3>
+                <p>Stack operations, queues, deques with implementations</p>
+                <button class="btn-view" onclick="openNotes('ds-stack-queue', 'Stack & Queue')">
+                    <i class="fas fa-eye"></i> View Notes
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">🌳</div>
+                <h3>Trees</h3>
+                <p>Binary trees, BST, AVL trees, tree traversals</p>
+                <!-- EXAMPLE: PDF -->
+                <button class="btn-view" onclick="openPDF('notes/ds-trees.pdf', 'Trees')">
+                    <i class="fas fa-file-pdf"></i> View PDF
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">🕸️</div>
+                <h3>Graphs</h3>
+                <p>Graph representations, BFS, DFS, shortest paths</p>
+                <!-- EXAMPLE: Multiple images -->
+                <button class="btn-view" onclick="openImage(['notes/graph-bfs.png','notes/graph-dfs.png','notes/graph-dijkstra.png'], 'Graphs')">
+                    <i class="fas fa-images"></i> View Images
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">🔍</div>
+                <h3>Searching & Sorting</h3>
+                <p>Linear search, binary search, all sorting algorithms</p>
+                <button class="btn-view" onclick="openNotes('ds-search-sort', 'Searching & Sorting')">
+                    <i class="fas fa-eye"></i> View Notes
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">🔑</div>
+                <h3>Hashing & Advanced</h3>
+                <p>Hash tables, collision handling, dynamic programming</p>
+                <button class="btn-view" onclick="openNotes('ds-hashing', 'Hashing & Advanced')">
+                    <i class="fas fa-eye"></i> View Notes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== EXAM PAPERS ===== -->
+    <div class="notes-category">
+        <h2><i class="fas fa-question-circle"></i> Exam Papers & Solutions</h2>
+        <div class="notes-grid">
+
+            <div class="note-card">
+                <div class="note-icon">📄</div>
+                <h3>2 Marks Questions</h3>
+                <p>100+ 2-mark questions with quick answers</p>
+                <button class="btn-view" onclick="openNotes('exam-2marks', '2 Marks Questions')">
+                    <i class="fas fa-eye"></i> View Notes
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">📄</div>
+                <h3>10 Marks Questions</h3>
+                <p>50+ 10-mark descriptive questions with solutions</p>
+                <button class="btn-view" onclick="openPDF('notes/exam-10marks.pdf', '10 Marks Questions')">
+                    <i class="fas fa-file-pdf"></i> View PDF
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">📄</div>
+                <h3>Previous Papers</h3>
+                <p>5 years' previous exam papers with solutions</p>
+                <button class="btn-view" onclick="openPDF('notes/previous-papers.pdf', 'Previous Papers')">
+                    <i class="fas fa-file-pdf"></i> View PDF
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">📄</div>
+                <h3>Quick Revision</h3>
+                <p>One-page quick revision notes for last-minute prep</p>
+                <button class="btn-view" onclick="openNotes('exam-revision', 'Quick Revision')">
+                    <i class="fas fa-eye"></i> View Notes
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">📄</div>
+                <h3>Flowchart Collection</h3>
+                <p>All important flowcharts and diagrams</p>
+                <button class="btn-view" onclick="openImage(['notes/flowchart-sorting.png','notes/flowchart-search.png'], 'Flowchart Collection')">
+                    <i class="fas fa-images"></i> View Images
+                </button>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">📄</div>
+                <h3>Cheat Sheet</h3>
+                <p>Comprehensive single-page cheat sheet</p>
+                <button class="btn-view" onclick="openImage(['notes/cheatsheet.png'], 'Cheat Sheet')">
+                    <i class="fas fa-image"></i> View Image
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Revision Section -->
+    <section class="quick-revision">
+        <h2><i class="fas fa-bolt"></i> Quick Revision Topics</h2>
+        <div class="revision-grid">
+            <div class="revision-item">
+                <h4>Key Concepts</h4>
+                <ul>
+                    <li>Array indexing starts from 0</li>
+                    <li>LIFO for Stack, FIFO for Queue</li>
+                    <li>Big O: Time &amp; Space Complexity</li>
+                    <li>Pointer = Address operator (&amp;)</li>
+                    <li>Dereference = Value operator (*)</li>
+                </ul>
+            </div>
+            <div class="revision-item">
+                <h4>Common Mistakes</h4>
+                <ul>
+                    <li>Forgetting semicolons in C</li>
+                    <li>Off-by-one errors in loops</li>
+                    <li>Memory leaks with malloc/free</li>
+                    <li>Uninitialized variables</li>
+                    <li>Buffer overflow in strings</li>
+                </ul>
+            </div>
+            <div class="revision-item">
+                <h4>Time Complexities</h4>
+                <ul>
+                    <li>Linear Search: O(n)</li>
+                    <li>Binary Search: O(log n)</li>
+                    <li>Bubble Sort: O(n²)</li>
+                    <li>Quick Sort: O(n log n)</li>
+                    <li>Hash Table: O(1) avg</li>
+                </ul>
+            </div>
+            <div class="revision-item">
+                <h4>Important Functions</h4>
+                <ul>
+                    <li>malloc() – Dynamic memory</li>
+                    <li>free() – Release memory</li>
+                    <li>strcpy() – String copy</li>
+                    <li>strlen() – String length</li>
+                    <li>sizeof() – Size of variable</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+</div><!-- /container -->
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>CodeStruct Academy</h3>
+            <p>Your complete study companion for DSA &amp; C</p>
+        </div>
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="c-programming.html">C Programming</a></li>
+                <li><a href="data-structures.html">Data Structures</a></li>
+                <li><a href="notes.html">Notes</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="developer-credit">
+            <p>⚡ Designed &amp; Developed by</p>
+            <h3 class="developer-name">SHAIK LALU BASHA</h3>
+            <p>© 2026 CodeStruct Academy. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ============================================================
+     MODAL — single modal handles Notes / PDF / Images
+============================================================ -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal-box" id="modalBox">
+
+        <!-- Header -->
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <span class="modal-title" id="modalTitle">Title</span>
+                <span class="modal-type-badge notes" id="modalBadge">Notes</span>
+            </div>
+            <button class="modal-close-btn" onclick="closeModal()" title="Close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Toolbar (for PDF page controls / image zoom) -->
+        <div class="modal-toolbar" id="modalToolbar">
+            <!-- PDF toolbar -->
+            <div id="pdfToolbar" style="display:none;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                <button class="tool-btn" onclick="pdfPrevPage()"><i class="fas fa-chevron-left"></i> Prev</button>
+                <span class="page-indicator" id="pdfPageInfo">Page 1 / ?</span>
+                <button class="tool-btn" onclick="pdfNextPage()"><i class="fas fa-chevron-right"></i> Next</button>
+                <button class="tool-btn" onclick="pdfZoomOut()"><i class="fas fa-search-minus"></i></button>
+                <button class="tool-btn" onclick="pdfZoomIn()"><i class="fas fa-search-plus"></i></button>
+                <button class="tool-btn" onclick="pdfFitPage()"><i class="fas fa-compress-arrows-alt"></i> Fit</button>
+            </div>
+            <!-- Image toolbar -->
+            <div id="imgToolbar" style="display:none;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                <button class="tool-btn" onclick="imgZoomOut()"><i class="fas fa-search-minus"></i> Zoom Out</button>
+                <span class="page-indicator" id="imgZoomInfo">100%</span>
+                <button class="tool-btn" onclick="imgZoomIn()"><i class="fas fa-search-plus"></i> Zoom In</button>
+                <button class="tool-btn" onclick="imgReset()"><i class="fas fa-undo"></i> Reset</button>
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-body" id="modalBody">
+
+            <!-- Loading spinner -->
+            <div class="modal-loading" id="modalLoading">
+                <div class="spinner"></div>
+                <span style="color:var(--text-light);font-size:0.9rem;">Loading…</span>
+            </div>
+
+            <!-- NOTES viewer -->
+            <div class="notes-viewer-wrap" id="notesViewer">
+                <div class="notes-content" id="notesContent"></div>
+            </div>
+
+            <!-- PDF viewer -->
+            <div class="pdf-viewer-wrap" id="pdfViewer">
+                <iframe id="pdfFrame" title="PDF Viewer"></iframe>
+                <p style="font-size:0.75rem;color:var(--text-light);text-align:center;">
+                    If the PDF doesn't display, your browser may require a PDF plugin. Try Chrome or Firefox.
+                </p>
+            </div>
+
+            <!-- Image viewer -->
+            <div class="image-viewer-wrap" id="imageViewer" style="flex-direction:column;gap:1rem;">
+                <div class="image-viewer-inner" id="imageViewerInner">
+                    <img id="mainImage" src="" alt="Note Image" draggable="false">
+                </div>
+                <!-- Thumbnail strip (for multiple images) -->
+                <div class="image-gallery" id="imageGallery"></div>
+            </div>
+
+        </div><!-- /modal-body -->
+    </div>
+</div>
+
+
+<script>
+/* ================================================================
+   NOTES DATA — Add your own content here for each topic
+   Format: HTML string that will render inside the modal
+================================================================ */
+const NOTES_DATA = {
+
+    'c-basics': `
+        <h2>C Programming — Basics & Syntax</h2>
+        <div class="highlight-box">
+            <strong>💡 Remember:</strong> C is a statically typed, compiled language. Every variable must be declared before use.
+        </div>
+        <h3>1. Data Types</h3>
+        <table>
+            <tr><th>Type</th><th>Size</th><th>Range</th><th>Example</th></tr>
+            <tr><td>int</td><td>4 bytes</td><td>-2B to 2B</td><td><code>int x = 10;</code></td></tr>
+            <tr><td>float</td><td>4 bytes</td><td>±3.4×10³⁸</td><td><code>float f = 3.14;</code></td></tr>
+            <tr><td>double</td><td>8 bytes</td><td>±1.7×10³⁰⁸</td><td><code>double d = 9.81;</code></td></tr>
+            <tr><td>char</td><td>1 byte</td><td>-128 to 127</td><td><code>char c = 'A';</code></td></tr>
+        </table>
+        <h3>2. Variable Declaration</h3>
+        <pre><code>#include &lt;stdio.h&gt;
+int main() {
+    int age = 20;
+    float marks = 95.5;
+    char grade = 'A';
+    printf("Age: %d, Marks: %.1f, Grade: %c\\n", age, marks, grade);
+    return 0;
+}</code></pre>
+        <h3>3. Operators</h3>
+        <ul>
+            <li><strong>Arithmetic:</strong> <code class="inline-code">+ - * / %</code></li>
+            <li><strong>Relational:</strong> <code class="inline-code">== != &lt; &gt; &lt;= &gt;=</code></li>
+            <li><strong>Logical:</strong> <code class="inline-code">&amp;&amp; || !</code></li>
+            <li><strong>Bitwise:</strong> <code class="inline-code">&amp; | ^ ~ &lt;&lt; &gt;&gt;</code></li>
+            <li><strong>Assignment:</strong> <code class="inline-code">= += -= *= /=</code></li>
+        </ul>
+        <div class="warn-box"><strong>⚠️ Common mistake:</strong> Using <code class="inline-code">=</code> instead of <code class="inline-code">==</code> in comparisons. Always double-check!</div>
+        <h3>4. Format Specifiers</h3>
+        <table>
+            <tr><th>Specifier</th><th>Type</th></tr>
+            <tr><td>%d</td><td>int</td></tr>
+            <tr><td>%f</td><td>float</td></tr>
+            <tr><td>%lf</td><td>double</td></tr>
+            <tr><td>%c</td><td>char</td></tr>
+            <tr><td>%s</td><td>string</td></tr>
+        </table>
+    `,
+
+    'c-control-flow': `
+        <h2>C Programming — Control Flow</h2>
+        <h3>1. if-else</h3>
+        <pre><code>if (condition) {
+    // executes if true
+} else if (other) {
+    // executes if other is true
+} else {
+    // executes otherwise
+}</code></pre>
+        <h3>2. switch</h3>
+        <pre><code>switch (ch) {
+    case 'A': printf("Excellent"); break;
+    case 'B': printf("Good");      break;
+    default:  printf("Try again");
+}</code></pre>
+        <div class="highlight-box">Always include <code class="inline-code">break</code> in switch cases to prevent fall-through!</div>
+        <h3>3. Loops</h3>
+        <table>
+            <tr><th>Loop</th><th>Use when</th></tr>
+            <tr><td><code>for</code></td><td>Known number of iterations</td></tr>
+            <tr><td><code>while</code></td><td>Condition checked before loop</td></tr>
+            <tr><td><code>do-while</code></td><td>Execute at least once</td></tr>
+        </table>
+        <pre><code>// for loop
+for (int i = 0; i &lt; 5; i++) printf("%d ", i);
+
+// while loop
+int n = 1;
+while (n &lt;= 5) { printf("%d ", n); n++; }
+
+// do-while
+do { printf("runs once minimum"); } while(0);</code></pre>
+        <h3>4. break & continue</h3>
+        <ul>
+            <li><code class="inline-code">break</code> — exits the loop immediately</li>
+            <li><code class="inline-code">continue</code> — skips current iteration, moves to next</li>
+        </ul>
+    `,
+
+    'c-functions-arrays': `
+        <h2>C Programming — Functions & Arrays</h2>
+        <h3>1. Function Syntax</h3>
+        <pre><code>return_type function_name(parameters) {
+    // body
+    return value;
+}</code></pre>
+        <pre><code>int add(int a, int b) { return a + b; }
+int main() { printf("%d", add(3, 4)); return 0; }</code></pre>
+        <h3>2. Recursion</h3>
+        <pre><code>int factorial(int n) {
+    if (n == 0) return 1;
+    return n * factorial(n - 1);
+}</code></pre>
+        <div class="warn-box"><strong>⚠️</strong> Every recursive function MUST have a base case to prevent infinite recursion!</div>
+        <h3>3. Arrays</h3>
+        <pre><code>int arr[5] = {10, 20, 30, 40, 50};
+// Access: arr[0] = 10, arr[4] = 50
+
+// Traversal
+for (int i = 0; i &lt; 5; i++)
+    printf("%d ", arr[i]);</code></pre>
+        <h3>4. 2D Arrays</h3>
+        <pre><code>int matrix[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+for (int i = 0; i &lt; 3; i++)
+    for (int j = 0; j &lt; 3; j++)
+        printf("%d ", matrix[i][j]);</code></pre>
+        <h3>5. Passing Arrays to Functions</h3>
+        <pre><code>void printArray(int arr[], int n) {
+    for (int i = 0; i &lt; n; i++) printf("%d ", arr[i]);
+}</code></pre>
+    `,
+
+    'c-interview': `
+        <h2>C Interview Questions</h2>
+        <div class="highlight-box">These are the most frequently asked questions in campus and off-campus interviews.</div>
+        <h3>Q1. What is the difference between malloc() and calloc()?</h3>
+        <p><strong>malloc(n)</strong> allocates n bytes of uninitialised memory. <strong>calloc(n, size)</strong> allocates n×size bytes and initialises all to zero.</p>
+        <h3>Q2. What is a dangling pointer?</h3>
+        <p>A pointer that points to memory that has already been freed. Dereferencing it causes undefined behaviour.</p>
+        <pre><code>int *p = malloc(4);
+free(p);
+// p is now dangling — set to NULL after free
+p = NULL;</code></pre>
+        <h3>Q3. Difference between struct and union?</h3>
+        <table>
+            <tr><th>struct</th><th>union</th></tr>
+            <tr><td>Members have separate memory</td><td>Members share the same memory</td></tr>
+            <tr><td>Size = sum of all members</td><td>Size = largest member</td></tr>
+            <tr><td>All members accessible</td><td>Only one member at a time</td></tr>
+        </table>
+        <h3>Q4. What are storage classes in C?</h3>
+        <ul>
+            <li><strong>auto</strong> — default for local variables</li>
+            <li><strong>register</strong> — hints CPU register storage</li>
+            <li><strong>static</strong> — retains value between calls</li>
+            <li><strong>extern</strong> — declared elsewhere (global)</li>
+        </ul>
+        <h3>Q5. What is the difference between ++i and i++?</h3>
+        <p><code class="inline-code">++i</code> increments first, then returns the value (pre-increment). <code class="inline-code">i++</code> returns the current value, then increments (post-increment).</p>
+    `,
+
+    'ds-arrays': `
+        <h2>Data Structures — Arrays & Linked Lists</h2>
+        <h3>1. Array Operations & Complexity</h3>
+        <table>
+            <tr><th>Operation</th><th>Array</th><th>Linked List</th></tr>
+            <tr><td>Access</td><td>O(1)</td><td>O(n)</td></tr>
+            <tr><td>Search</td><td>O(n)</td><td>O(n)</td></tr>
+            <tr><td>Insert at end</td><td>O(1)*</td><td>O(1) with tail ptr</td></tr>
+            <tr><td>Insert at middle</td><td>O(n)</td><td>O(n) search + O(1) insert</td></tr>
+            <tr><td>Delete</td><td>O(n)</td><td>O(n)</td></tr>
+        </table>
+        <h3>2. Singly Linked List Node</h3>
+        <pre><code>struct Node {
+    int data;
+    struct Node* next;
+};
+
+// Creating a node
+struct Node* newNode(int val) {
+    struct Node* n = malloc(sizeof(struct Node));
+    n->data = val;
+    n->next = NULL;
+    return n;
+}</code></pre>
+        <h3>3. Inserting at Head</h3>
+        <pre><code>void insertHead(struct Node** head, int val) {
+    struct Node* n = newNode(val);
+    n->next = *head;
+    *head = n;
+}</code></pre>
+        <h3>4. Doubly Linked List</h3>
+        <pre><code>struct DNode {
+    int data;
+    struct DNode* prev;
+    struct DNode* next;
+};</code></pre>
+        <div class="highlight-box">Doubly linked lists allow traversal in both directions but use extra memory for the prev pointer.</div>
+    `,
+
+    'ds-stack-queue': `
+        <h2>Data Structures — Stack & Queue</h2>
+        <h3>Stack (LIFO — Last In First Out)</h3>
+        <pre><code>#define MAX 100
+int stack[MAX], top = -1;
+
+void push(int x) { stack[++top] = x; }
+int pop()        { return stack[top--]; }
+int peek()       { return stack[top]; }
+int isEmpty()    { return top == -1; }</code></pre>
+        <h3>Applications of Stack</h3>
+        <ul>
+            <li>Expression evaluation (postfix/infix)</li>
+            <li>Balanced parentheses check</li>
+            <li>Function call management (call stack)</li>
+            <li>Undo/Redo operations</li>
+        </ul>
+        <h3>Queue (FIFO — First In First Out)</h3>
+        <pre><code>int queue[MAX], front = 0, rear = -1, size = 0;
+
+void enqueue(int x) { queue[++rear % MAX] = x; size++; }
+int dequeue()       { size--; return queue[front++ % MAX]; }
+int isEmpty()       { return size == 0; }</code></pre>
+        <h3>Types of Queues</h3>
+        <table>
+            <tr><th>Type</th><th>Description</th></tr>
+            <tr><td>Simple Queue</td><td>FIFO, fixed size</td></tr>
+            <tr><td>Circular Queue</td><td>Reuses empty spaces at front</td></tr>
+            <tr><td>Deque</td><td>Insert/delete at both ends</td></tr>
+            <tr><td>Priority Queue</td><td>Highest priority served first</td></tr>
+        </table>
+    `,
+
+    'ds-search-sort': `
+        <h2>Data Structures — Searching & Sorting</h2>
+        <h3>1. Linear Search — O(n)</h3>
+        <pre><code>int linearSearch(int arr[], int n, int key) {
+    for (int i = 0; i &lt; n; i++)
+        if (arr[i] == key) return i;
+    return -1;
+}</code></pre>
+        <h3>2. Binary Search — O(log n)</h3>
+        <pre><code>// Array MUST be sorted
+int binarySearch(int arr[], int l, int r, int key) {
+    while (l &lt;= r) {
+        int mid = l + (r - l) / 2;
+        if (arr[mid] == key) return mid;
+        if (arr[mid] &lt; key) l = mid + 1;
+        else r = mid - 1;
+    }
+    return -1;
+}</code></pre>
+        <h3>3. Sorting Algorithm Complexity</h3>
+        <table>
+            <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Stable?</th></tr>
+            <tr><td>Bubble Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>Yes</td></tr>
+            <tr><td>Selection Sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>No</td></tr>
+            <tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>Yes</td></tr>
+            <tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>Yes</td></tr>
+            <tr><td>Quick Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>No</td></tr>
+            <tr><td>Heap Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>No</td></tr>
+        </table>
+        <h3>4. Bubble Sort Code</h3>
+        <pre><code>void bubbleSort(int arr[], int n) {
+    for (int i = 0; i &lt; n-1; i++)
+        for (int j = 0; j &lt; n-i-1; j++)
+            if (arr[j] &gt; arr[j+1]) {
+                int t = arr[j]; arr[j] = arr[j+1]; arr[j+1] = t;
+            }
+}</code></pre>
+    `,
+
+    'ds-hashing': `
+        <h2>Data Structures — Hashing & Advanced</h2>
+        <h3>1. Hash Table</h3>
+        <p>Maps keys to indices using a <strong>hash function</strong>. Average O(1) for insert, search, delete.</p>
+        <pre><code>int hashFunction(int key, int tableSize) {
+    return key % tableSize;
+}</code></pre>
+        <h3>2. Collision Handling</h3>
+        <table>
+            <tr><th>Method</th><th>Description</th></tr>
+            <tr><td>Chaining</td><td>Each slot holds a linked list of entries</td></tr>
+            <tr><td>Linear Probing</td><td>Find next empty slot linearly</td></tr>
+            <tr><td>Quadratic Probing</td><td>Jump by i² on each probe</td></tr>
+            <tr><td>Double Hashing</td><td>Apply a second hash function</td></tr>
+        </table>
+        <h3>3. Load Factor</h3>
+        <p>Load Factor (α) = n / m, where n = number of entries, m = table size. Keep α &lt; 0.7 for good performance.</p>
+        <h3>4. Dynamic Programming Key Concepts</h3>
+        <ul>
+            <li><strong>Memoization</strong> — top-down with cache</li>
+            <li><strong>Tabulation</strong> — bottom-up with table</li>
+            <li>Solve <strong>overlapping subproblems</strong> once</li>
+            <li>Examples: Fibonacci, Knapsack, LCS, Matrix Chain</li>
+        </ul>
+        <div class="highlight-box">DP trades space for time. If subproblems repeat, DP is the answer!</div>
+    `,
+
+    'exam-2marks': `
+        <h2>2 Marks Questions</h2>
+        <h3>C Programming</h3>
+        <p><strong>1. What is a pointer?</strong><br>A variable that stores the memory address of another variable.</p>
+        <p><strong>2. What is the difference between while and do-while?</strong><br>while checks condition before the loop body; do-while checks after, so it always executes at least once.</p>
+        <p><strong>3. What is a null pointer?</strong><br>A pointer that does not point to any valid memory location. Initialized as <code class="inline-code">int *p = NULL;</code></p>
+        <p><strong>4. What is recursion?</strong><br>A function calling itself directly or indirectly, with a base case to terminate.</p>
+        <p><strong>5. Define static variable.</strong><br>A variable whose value persists between function calls and is initialized only once.</p>
+        <h3>Data Structures</h3>
+        <p><strong>6. What is a stack?</strong><br>A linear data structure following LIFO (Last In First Out) order.</p>
+        <p><strong>7. What is a queue?</strong><br>A linear data structure following FIFO (First In First Out) order.</p>
+        <p><strong>8. What is a binary search tree?</strong><br>A BST where left child &lt; root &lt; right child for every node.</p>
+        <p><strong>9. What is hashing?</strong><br>Converting a key to an array index using a hash function for O(1) average lookup.</p>
+        <p><strong>10. Define AVL tree.</strong><br>A self-balancing BST where the height difference (balance factor) between left and right subtrees is at most 1.</p>
+    `,
+
+    'exam-revision': `
+        <h2>Quick Revision — Last Minute Notes</h2>
+        <div class="highlight-box">📌 Read these 30 minutes before your exam!</div>
+        <h3>🔵 C Programming Essentials</h3>
+        <ul>
+            <li>Always initialize variables</li>
+            <li><code class="inline-code">scanf</code> uses <code class="inline-code">&</code> for address; <code class="inline-code">printf</code> does not</li>
+            <li>Arrays are 0-indexed; last valid index is n-1</li>
+            <li>Strings end with <code class="inline-code">'\\0'</code> (null terminator)</li>
+            <li>Use <code class="inline-code">free()</code> for every <code class="inline-code">malloc()</code></li>
+        </ul>
+        <h3>🟢 Data Structure Rules</h3>
+        <ul>
+            <li>Stack — LIFO; Queue — FIFO</li>
+            <li>Binary Search requires sorted array</li>
+            <li>Inorder traversal of BST gives sorted output</li>
+            <li>Dijkstra does NOT work with negative weights</li>
+            <li>BFS uses Queue; DFS uses Stack (or recursion)</li>
+        </ul>
+        <h3>🔴 Big-O Quick Reference</h3>
+        <table>
+            <tr><th>Algorithm</th><th>O</th></tr>
+            <tr><td>Binary Search</td><td>O(log n)</td></tr>
+            <tr><td>Bubble/Selection Sort</td><td>O(n²)</td></tr>
+            <tr><td>Merge/Quick Sort</td><td>O(n log n)</td></tr>
+            <tr><td>Hash Lookup</td><td>O(1) avg</td></tr>
+            <tr><td>BST Search (balanced)</td><td>O(log n)</td></tr>
+        </table>
+    `
+};
+
+/* ================================================================
+   MODAL STATE
+================================================================ */
+let currentZoom = 1;
+let currentImages = [];
+let selectedImageIdx = 0;
+
+/* ================================================================
+   OPEN FUNCTIONS
+================================================================ */
+function openNotes(key, title) {
+    resetModal();
+    setModalMeta(title, 'notes', 'Notes');
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        const data = NOTES_DATA[key];
+        if (data) {
+            document.getElementById('notesContent').innerHTML = data;
+            document.getElementById('notesViewer').classList.add('active');
+        } else {
+            document.getElementById('notesContent').innerHTML =
+                `<div class="warn-box">⚠️ Notes for "<strong>${title}</strong>" have not been added yet.<br>
+                <small>To add: insert HTML content in the <code>NOTES_DATA</code> object with key <code>'${key}'</code>.</small></div>`;
+            document.getElementById('notesViewer').classList.add('active');
+        }
+    }, 300);
+    openModal();
+}
+
+function openPDF(src, title) {
+    resetModal();
+    setModalMeta(title, 'pdf', 'PDF');
+    // Show PDF toolbar
+    const toolbar = document.getElementById('modalToolbar');
+    toolbar.classList.add('visible');
+    document.getElementById('pdfToolbar').style.display = 'flex';
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        const frame = document.getElementById('pdfFrame');
+        // Use browser's built-in PDF renderer.
+        // Add #toolbar=0&navpanes=0 to hide browser PDF controls if you want clean view.
+        frame.src = src + '#toolbar=0&navpanes=0&scrollbar=1';
+        document.getElementById('pdfViewer').classList.add('active');
+    }, 400);
+    openModal();
+}
+
+function openImage(srcArray, title) {
+    resetModal();
+    currentImages = srcArray;
+    selectedImageIdx = 0;
+    currentZoom = 1;
+    setModalMeta(title, 'image', srcArray.length > 1 ? `${srcArray.length} Images` : 'Image');
+    // Show image toolbar
+    const toolbar = document.getElementById('modalToolbar');
+    toolbar.classList.add('visible');
+    document.getElementById('imgToolbar').style.display = 'flex';
+    showLoading();
+
+    const mainImg = document.getElementById('mainImage');
+    mainImg.style.transform = 'scale(1)';
+    mainImg.onload = () => {
+        hideLoading();
+        document.getElementById('imageViewer').classList.add('active');
+        buildGallery(srcArray);
+    };
+    mainImg.onerror = () => {
+        hideLoading();
+        document.getElementById('imageViewer').classList.add('active');
+        mainImg.alt = `Image not found: ${srcArray[0]}`;
+        mainImg.src = createPlaceholderSVG(title);
+    };
+    mainImg.src = srcArray[0];
+    openModal();
+}
+
+/* ================================================================
+   GALLERY (thumbnail strip for multiple images)
+================================================================ */
+function buildGallery(srcArray) {
+    const gallery = document.getElementById('imageGallery');
+    gallery.innerHTML = '';
+    if (srcArray.length <= 1) return;
+    gallery.classList.add('active');
+    srcArray.forEach((src, idx) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.className = 'gallery-thumb' + (idx === 0 ? ' selected' : '');
+        img.onclick = () => selectGalleryImage(idx);
+        gallery.appendChild(img);
+    });
+}
+
+function selectGalleryImage(idx) {
+    selectedImageIdx = idx;
+    currentZoom = 1;
+    document.getElementById('imgZoomInfo').textContent = '100%';
+    const mainImg = document.getElementById('mainImage');
+    mainImg.style.transform = 'scale(1)';
+    mainImg.src = currentImages[idx];
+    document.querySelectorAll('.gallery-thumb').forEach((t, i) => {
+        t.classList.toggle('selected', i === idx);
+    });
+}
+
+/* ================================================================
+   IMAGE ZOOM
+================================================================ */
+function imgZoomIn()  { currentZoom = Math.min(currentZoom + 0.25, 4);  applyImgZoom(); }
+function imgZoomOut() { currentZoom = Math.max(currentZoom - 0.25, 0.25); applyImgZoom(); }
+function imgReset()   { currentZoom = 1; applyImgZoom(); }
+function applyImgZoom() {
+    document.getElementById('mainImage').style.transform = `scale(${currentZoom})`;
+    document.getElementById('imgZoomInfo').textContent = Math.round(currentZoom * 100) + '%';
+}
+
+/* ================================================================
+   PDF CONTROLS (iframe approach — controls page info via URL)
+================================================================ */
+function pdfZoomIn()  { /* Handled by browser PDF viewer */ }
+function pdfZoomOut() { /* Handled by browser PDF viewer */ }
+function pdfFitPage() { /* Handled by browser PDF viewer */ }
+function pdfPrevPage(){ /* Handled by browser PDF viewer */ }
+function pdfNextPage(){ /* Handled by browser PDF viewer */ }
+
+/* ================================================================
+   MODAL UTILITIES
+================================================================ */
+function openModal() {
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+    // Clear iframe src to stop PDF rendering
+    document.getElementById('pdfFrame').src = '';
+}
+
+function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function resetModal() {
+    document.getElementById('notesViewer').classList.remove('active');
+    document.getElementById('pdfViewer').classList.remove('active');
+    document.getElementById('imageViewer').classList.remove('active');
+    document.getElementById('imageGallery').classList.remove('active');
+    document.getElementById('imageGallery').innerHTML = '';
+    document.getElementById('modalToolbar').classList.remove('visible');
+    document.getElementById('pdfToolbar').style.display = 'none';
+    document.getElementById('imgToolbar').style.display = 'none';
+    document.getElementById('notesContent').innerHTML = '';
+    document.getElementById('pdfFrame').src = '';
+    document.getElementById('mainImage').src = '';
+    document.getElementById('imgZoomInfo').textContent = '100%';
+    hideLoading();
+}
+
+function setModalMeta(title, type, badge) {
+    document.getElementById('modalTitle').textContent = title;
+    const b = document.getElementById('modalBadge');
+    b.textContent = badge;
+    b.className = 'modal-type-badge ' + type;
+}
+
+function showLoading() { document.getElementById('modalLoading').classList.add('active'); }
+function hideLoading() { document.getElementById('modalLoading').classList.remove('active'); }
+
+/* ================================================================
+   PLACEHOLDER SVG (shown when image path is missing)
+================================================================ */
+function createPlaceholderSVG(title) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280">
+        <rect width="400" height="280" fill="#1e293b" rx="8"/>
+        <text x="200" y="120" text-anchor="middle" fill="#06b6d4" font-size="48">🖼️</text>
+        <text x="200" y="170" text-anchor="middle" fill="#cbd5e1" font-size="16">${title}</text>
+        <text x="200" y="200" text-anchor="middle" fill="#64748b" font-size="13">Place image at the path specified</text>
+    </svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+/* ================================================================
+   KEYBOARD: Escape to close
+================================================================ */
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+});
+
+/* ================================================================
+   NAVBAR
+================================================================ */
+function toggleMenu() {
+    document.getElementById('navMenu').classList.toggle('active');
+}
+
+/* ================================================================
+   THEME
+================================================================ */
+function toggleTheme() {
+    const body = document.body;
+    const icon = document.getElementById('themeIcon');
+    if (body.getAttribute('data-theme') === 'light') {
+        body.removeAttribute('data-theme');
+        icon.className = 'fas fa-moon';
+    } else {
+        body.setAttribute('data-theme', 'light');
+        icon.className = 'fas fa-sun';
+    }
+}
+</script>
+
+</body>
+</html>

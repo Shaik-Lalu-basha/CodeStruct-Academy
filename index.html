@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeStruct Academy - Master DSA & C Programming</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>CodeStruct Academy</span>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="c-programming.html">C Programming</a></li>
+                <li><a href="data-structures.html">Data Structures</a></li>
+                <li><a href="notes.html">Notes</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Floating Developer Badge -->
+    <div class="dev-badge">
+        <i class="fas fa-code"></i> Developed by SHAIK LALU BASHA
+    </div>
+
+    <!-- Hero Section -->
+    <!-- ================= ULTRA PROFESSIONAL HERO SECTION ================= -->
+
+<section class="hero">
+
+    <!-- Background Effects -->
+    <div class="hero-blur blur-1"></div>
+    <div class="hero-blur blur-2"></div>
+    <div class="hero-grid"></div>
+
+    <div class="hero-container">
+
+        <!-- LEFT CONTENT -->
+        <div class="hero-left">
+
+            <div class="hero-tag">
+                🚀 Premium Learning Platform For Developers
+            </div>
+
+            <h1 class="hero-title">
+                Learn
+                <span>C Programming</span>
+                &
+                <span>Data Structures</span>
+                Like Never Before.
+            </h1>
+
+            <p class="hero-description">
+                A modern platform designed for students to master
+                coding, crack interviews, improve problem-solving,
+                and build strong programming skills with real-world
+                examples and visual learning.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="c-programming.html" class="hero-btn primary-btn">
+                    Start Learning
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+                <a href="about.html" class="hero-btn secondary-btn">
+                    Explore Platform
+                </a>
+
+            </div>
+
+            <!-- STATS -->
+            <div class="hero-stats">
+
+                <div class="hero-stat-card">
+                    <h2>50+</h2>
+                    <p>Topics</p>
+                </div>
+
+                <div class="hero-stat-card">
+                    <h2>500+</h2>
+                    <p>Programs</p>
+                </div>
+
+                <div class="hero-stat-card">
+                    <h2>100+</h2>
+                    <p>Interview Qs</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="hero-right">
+
+            <!-- Main Glass Card -->
+            <div class="hero-glass-card">
+
+                <div class="window-top">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+<div class="code-area">
+
+<span class="code-blue">#include</span>
+<span class="code-yellow">&lt;stdio.h&gt;</span>
+
+<br><br>
+
+<span class="code-pink">int</span>
+<span class="code-green">main()</span>
+
+{ <br>
+
+&nbsp;&nbsp;<span class="code-blue">printf</span>
+(<span class="code-yellow">"Master Coding"</span>);
+
+<br><br>
+
+&nbsp;&nbsp;<span class="code-pink">return</span> 0;
+
+<br>
+
+}
+
+</div>
+
+            </div>
+
+            <!-- Floating Tech Cards -->
+
+            <div class="floating-card card-one">
+                <i class="fas fa-code"></i>
+                <span>C Language</span>
+            </div>
+
+            <div class="floating-card card-two">
+                <i class="fas fa-diagram-project"></i>
+                <span>Data Structures</span>
+            </div>
+
+            <div class="floating-card card-three">
+                <i class="fas fa-brain"></i>
+                <span>Problem Solving</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose CodeStruct Academy?</h2>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Comprehensive Content</h3>
+                    <p>Complete C Programming and Data Structures tutorials with real-world examples</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-diagram-project"></i>
+                    </div>
+                    <h3>Flowcharts & Diagrams</h3>
+                    <p>Visual flowcharts and diagrams for better understanding of concepts</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-question"></i>
+                    </div>
+                    <h3>Exam Questions</h3>
+                    <p>2 Marks & 10 Marks exam questions with detailed solutions</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Code Examples</h3>
+                    <p>Real code examples with output and complexity analysis</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>Downloadable Notes</h3>
+                    <p>High-quality PDF notes for offline learning and revision</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Perfect learning experience on desktop, tablet, and mobile devices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- ── SKILLS MARQUEE (NEW) ── -->
+    <div class="skills-marquee-section">
+        <p class="marquee-label">Technologies & Topics Covered</p>
+        <div style="overflow:hidden">
+            <div class="marquee-track">
+                <span class="marquee-chip"><i class="fas fa-code"></i>C Language</span>
+                <span class="marquee-chip"><i class="fas fa-layer-group"></i>Stacks</span>
+                <span class="marquee-chip"><i class="fas fa-sitemap"></i>Binary Trees</span>
+                <span class="marquee-chip"><i class="fas fa-link"></i>Linked Lists</span>
+                <span class="marquee-chip"><i class="fas fa-sort"></i>Sorting Algorithms</span>
+                <span class="marquee-chip"><i class="fas fa-search"></i>Searching</span>
+                <span class="marquee-chip"><i class="fas fa-project-diagram"></i>Graphs</span>
+                <span class="marquee-chip"><i class="fas fa-server"></i>Queues</span>
+                <span class="marquee-chip"><i class="fas fa-hashtag"></i>Hashing</span>
+                <span class="marquee-chip"><i class="fas fa-memory"></i>Pointers</span>
+                <span class="marquee-chip"><i class="fas fa-file-code"></i>File I/O</span>
+                <span class="marquee-chip"><i class="fas fa-infinity"></i>Recursion</span>
+                <!-- duplicate -->
+                <span class="marquee-chip"><i class="fas fa-code"></i>C Language</span>
+                <span class="marquee-chip"><i class="fas fa-layer-group"></i>Stacks</span>
+                <span class="marquee-chip"><i class="fas fa-sitemap"></i>Binary Trees</span>
+                <span class="marquee-chip"><i class="fas fa-link"></i>Linked Lists</span>
+                <span class="marquee-chip"><i class="fas fa-sort"></i>Sorting Algorithms</span>
+                <span class="marquee-chip"><i class="fas fa-search"></i>Searching</span>
+                <span class="marquee-chip"><i class="fas fa-project-diagram"></i>Graphs</span>
+                <span class="marquee-chip"><i class="fas fa-server"></i>Queues</span>
+                <span class="marquee-chip"><i class="fas fa-hashtag"></i>Hashing</span>
+                <span class="marquee-chip"><i class="fas fa-memory"></i>Pointers</span>
+                <span class="marquee-chip"><i class="fas fa-file-code"></i>File I/O</span>
+                <span class="marquee-chip"><i class="fas fa-infinity"></i>Recursion</span>
+            </div>
+        </div>
+        <div style="overflow:hidden; margin-top:0.75rem">
+            <div class="marquee-track marquee-track-reverse">
+                <span class="marquee-chip"><i class="fas fa-brain"></i>Dynamic Prog.</span>
+                <span class="marquee-chip"><i class="fas fa-tree"></i>AVL Trees</span>
+                <span class="marquee-chip"><i class="fas fa-route"></i>Dijkstra's Algorithm</span>
+                <span class="marquee-chip"><i class="fas fa-puzzle-piece"></i>Greedy</span>
+                <span class="marquee-chip"><i class="fas fa-divide"></i>Divide & Conquer</span>
+                <span class="marquee-chip"><i class="fas fa-table"></i>Arrays</span>
+                <span class="marquee-chip"><i class="fas fa-font"></i>Strings</span>
+                <span class="marquee-chip"><i class="fas fa-cubes"></i>Structs</span>
+                <span class="marquee-chip"><i class="fas fa-network-wired"></i>Heap</span>
+                <span class="marquee-chip"><i class="fas fa-compress-alt"></i>Backtracking</span>
+                <!-- duplicate -->
+                <span class="marquee-chip"><i class="fas fa-brain"></i>Dynamic Prog.</span>
+                <span class="marquee-chip"><i class="fas fa-tree"></i>AVL Trees</span>
+                <span class="marquee-chip"><i class="fas fa-route"></i>Dijkstra's Algorithm</span>
+                <span class="marquee-chip"><i class="fas fa-puzzle-piece"></i>Greedy</span>
+                <span class="marquee-chip"><i class="fas fa-divide"></i>Divide & Conquer</span>
+                <span class="marquee-chip"><i class="fas fa-table"></i>Arrays</span>
+                <span class="marquee-chip"><i class="fas fa-font"></i>Strings</span>
+                <span class="marquee-chip"><i class="fas fa-cubes"></i>Structs</span>
+                <span class="marquee-chip"><i class="fas fa-network-wired"></i>Heap</span>
+                <span class="marquee-chip"><i class="fas fa-compress-alt"></i>Backtracking</span>
+            </div>
+        </div>
+    </div>
+<style> /* ═══════════════════════════════════════
+           SKILLS MARQUEE SECTION
+        ═══════════════════════════════════════ */
+        .skills-marquee-section {
+            padding: 3rem 0;
+            background: rgba(6,182,212,0.03);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            overflow: hidden;
+        }
+        .marquee-label {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+        }
+        .marquee-track {
+            display: flex;
+            gap: 2rem;
+            animation: marquee 25s linear infinite;
+            width: max-content;
+        }
+        .marquee-track-reverse {
+            animation-direction: reverse;
+            margin-top: 1rem;
+        }
+        @keyframes marquee {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 0.5rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        .marquee-chip i { color: var(--primary-color); }
+</style>
+    <!-- Topics Section -->
+    <section class="topics">
+        <div class="container">
+            <h2 class="section-title">Popular Topics</h2>
+            <div class="topics-grid">
+                <div class="topic-card" data-aos="zoom-in">
+                    <div class="topic-icon">📘</div>
+                    <h3>Introduction to C</h3>
+                    <p>Basics of C programming language</p>
+                    <a href="c-programming.html#intro-to-c" class="topic-link">Explore →</a>
+                </div>
+                <div class="topic-card" data-aos="zoom-in">
+                    <div class="topic-icon">🔢</div>
+                    <h3>Variables & Data Types</h3>
+                    <p>Understanding variables and data types in C</p>
+                    <a href="c-programming.html#variables" class="topic-link">Explore →</a>
+                </div>
+                <div class="topic-card" data-aos="zoom-in">
+                    <div class="topic-icon">🔄</div>
+                    <h3>Loops & Control Flow</h3>
+                    <p>Master loops and conditional statements</p>
+                    <a href="c-programming.html#loops" class="topic-link">Explore →</a>
+                </div>
+                <div class="topic-card" data-aos="zoom-in">
+                    <div class="topic-icon">📚</div>
+                    <h3>Arrays & Strings</h3>
+                    <p>Learn arrays and string manipulation</p>
+                    <a href="c-programming.html#arrays" class="topic-link">Explore →</a>
+                </div>
+                <div class="topic-card" data-aos="zoom-in">
+                    <div class="topic-icon">⛓️</div>
+                    <h3>Linked Lists</h3>
+                    <p>Master the fundamentals of linked lists</p>
+                    <a href="data-structures.html#linked-list" class="topic-link">Explore →</a>
+                </div>
+                <div class="topic-card" data-aos="zoom-in">
+                    <div class="topic-icon">🌳</div>
+                    <h3>Trees & Graphs</h3>
+                    <p>Complex data structures explained simply</p>
+                    <a href="data-structures.html#trees" class="topic-link">Explore →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+    <div class="container">
+
+        <div class="stat-item" data-aos="fade-up">
+            <h3>50+</h3>
+            <p>Comprehensive Topics</p>
+        </div>
+
+        <div class="stat-item" data-aos="fade-up">
+            <h3>500+</h3>
+            <p>Code Examples</p>
+        </div>
+
+        <div class="stat-item" data-aos="fade-up">
+            <h3>100+</h3>
+            <p>Interview Questions</p>
+        </div>
+
+        <div class="stat-item" data-aos="fade-up">
+            <h3>1000+</h3>
+            <p>Happy Students</p>
+        </div>
+
+    </div>
+</section>
+<style>.stats {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+}
+
+.stats .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.stat-item h3 {
+    font-size: 60px;
+    color: #00d4ff;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.stat-item p {
+    color: white;
+    font-size: 22px;
+}</style>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">Student Benefits</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <h4>✅ Easy to Understand</h4>
+                    <p>Simplified explanations perfect for beginners</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>✅ Exam Focused</h4>
+                    <p>Content designed specifically for semester exams</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>✅ Interview Ready</h4>
+                    <p>Placement preparation with real interview questions</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>✅ Practice Problems</h4>
+                    <p>Multiple choice and descriptive questions with solutions</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>✅ Free Resources</h4>
+                    <p>All content available free for all students</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>✅ Always Updated</h4>
+                    <p>Content regularly updated with new topics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+        <!-- ══════════════════════════════════════════════════
+         DEVELOPER SHOWCASE SECTION — SHAIK LALU BASHA
+    ══════════════════════════════════════════════════ -->
+    <section class="developer-showcase">
+        <div class="dev-showcase-inner">
+
+            <!-- Left: Image -->
+            <div class="dev-image-frame reveal-left">
+                <div class="dev-image-outer">
+                    <div class="dev-image-ring"></div>
+                    <div class="dev-image-ring-2"></div>
+                    <div class="dev-avatar-circle">
+                        
+                            <img src="shaik_lalu.jpg" alt="Shaik Lalu Basha" />
+                      
+                        
+                        
+                    </div>
+                    <!-- Floating badges -->
+                    <div class="dev-float-badge"><i class="fas fa-code"></i> C Expert</div>
+                    <div class="dev-float-badge"><i class="fas fa-sitemap"></i> DSA Guru</div>
+                    <div class="dev-float-badge"><i class="fas fa-graduation-cap"></i> B.Tech</div>
+                    <div class="dev-float-badge"><i class="fas fa-star"></i> Educator</div>
+                </div>
+            </div>
+
+            <!-- Right: Info -->
+            <div class="dev-info-right reveal-right">
+                <div class="dev-section-tag"><i class="fas fa-user-circle"></i> Meet the Creator</div>
+                <h2 class="dev-name-title">SHAIK<br>LALU BASHA</h2>
+                <div class="dev-role-title">
+                    <span>// </span>Developer &amp; Educator · C &amp; Data Structures <span>Expert</span>
+                </div>
+                <p class="dev-description">
+                    This entire CodeStruct Academy — every note, every code snippet, every flowchart,
+                    and every exam question — was meticulously researched, designed, and built by
+                    <strong style="color:var(--primary-color)">Shaik Lalu Basha</strong>. Passionate
+                    about making complex C Programming and Data Structures concepts accessible to every
+                    B.Tech student, he crafted this platform to bridge the gap between textbook theory
+                    and real exam performance.
+                </p>
+
+                <!-- Achievements -->
+                <div class="dev-achievements">
+                    <div class="achievement-chip"><i class="fas fa-laptop-code"></i> Full-Stack Web Dev</div>
+                    <div class="achievement-chip"><i class="fas fa-book-open"></i> DSA Content Creator</div>
+                    <div class="achievement-chip"><i class="fas fa-chalkboard-teacher"></i> Student Mentor</div>
+                    <div class="achievement-chip"><i class="fas fa-file-pdf"></i> PDF Notes Author</div>
+                    <div class="achievement-chip"><i class="fas fa-trophy"></i> B.Tech Topper</div>
+                </div>
+
+                <!-- Contribution stats -->
+                <div class="dev-contribution-card">
+                    <h4><i class="fas fa-chart-bar"></i> &nbsp; Platform Contributions</h4>
+                    <div class="contribution-stats">
+                        <div class="contrib-stat"><span class="num">50+</span><span class="lbl">Topics Written</span></div>
+                        <div class="contrib-stat"><span class="num">500+</span><span class="lbl">Code Examples</span></div>
+                        <div class="contrib-stat"><span class="num">100+</span><span class="lbl">Exam Q&amp;As</span></div>
+                    </div>
+                </div>
+
+                <!-- Skill bars -->
+                <div class="dev-skill-bars">
+                    <h4>Core Expertise</h4>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header"><span class="skill-bar-name">C Programming</span><span class="skill-bar-pct">95%</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header"><span class="skill-bar-name">Data Structures & Algorithms</span><span class="skill-bar-pct">92%</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header"><span class="skill-bar-name">Web Development</span><span class="skill-bar-pct">88%</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header"><span class="skill-bar-name">Technical Writing</span><span class="skill-bar-pct">90%</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+                    </div>
+                </div>
+
+                <!-- Social links -->
+                <div class="dev-social-row">
+                    <a href="https://github.com" target="_blank" class="dev-social-btn primary"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://linkedin.com" target="_blank" class="dev-social-btn outline"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                    <a href="contact.html" class="dev-social-btn outline"><i class="fas fa-envelope"></i> Contact</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<style> /* ═══════════════════════════════════════
+           DEVELOPER SHOWCASE SECTION (NEW)
+        ═══════════════════════════════════════ */
+        .developer-showcase {
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .developer-showcase::before {
+            content: '';
+            position: absolute;
+            width: 600px; height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139,92,246,0.08), transparent 70%);
+            top: -100px; left: -100px;
+            pointer-events: none;
+        }
+        .developer-showcase::after {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(6,182,212,0.08), transparent 70%);
+            bottom: -100px; right: -50px;
+            pointer-events: none;
+        }
+        .dev-showcase-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Left: Image frame */
+        .dev-image-frame {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dev-image-outer {
+            position: relative;
+            width: 320px; height: 320px;
+        }
+        .dev-image-ring {
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            animation: rotateRing 8s linear infinite;
+        }
+        @keyframes rotateRing {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .dev-image-ring-2 {
+            position: absolute;
+            inset: -20px;
+            border-radius: 50%;
+            border: 1px dashed rgba(6,182,212,0.3);
+            animation: rotateRing 15s linear infinite reverse;
+        }
+        .dev-avatar-circle {
+            width: 320px; height: 320px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border: 3px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        .dev-avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .dev-avatar-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .dev-avatar-placeholder .avatar-icon {
+            font-size: 7rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .dev-avatar-placeholder p {
+            color: var(--text-light);
+            font-size: 0.75rem;
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Floating badges around avatar */
+        .dev-float-badge {
+            position: absolute;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 0.6rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-light);
+            backdrop-filter: blur(10px);
+            white-space: nowrap;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+        .dev-float-badge i { color: var(--primary-color); }
+        .dev-float-badge:nth-child(2) { top: 0; right: -30px; animation-delay: 0.5s; }
+        .dev-float-badge:nth-child(3) { bottom: 20px; right: -40px; animation-delay: 1s; }
+        .dev-float-badge:nth-child(4) { bottom: 40px; left: -30px; animation-delay: 1.5s; }
+        .dev-float-badge:nth-child(5) { top: 10px; left: -20px; animation-delay: 2s; }
+
+        /* Right: Info */
+        .dev-info-right {
+            position: relative;
+        }
+        .dev-section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(139,92,246,0.12);
+            border: 1px solid rgba(139,92,246,0.3);
+            color: var(--secondary-color);
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+        .dev-name-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff 30%, var(--primary-color) 70%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .dev-role-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            opacity: 0.85;
+        }
+        .dev-role-title span {
+            color: var(--accent-gold);
+        }
+        .dev-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        /* Achievement chips */
+        .dev-achievements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        .achievement-chip {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+        .achievement-chip:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        .achievement-chip i { color: var(--accent-gold); }
+
+        /* Skill bars */
+        .dev-skill-bars { margin-bottom: 2.5rem; }
+        .dev-skill-bars h4 {
+            color: var(--text-light);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+        .skill-bar-item { margin-bottom: 1rem; }
+        .skill-bar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.4rem;
+        }
+        .skill-bar-name { font-size: 0.85rem; font-weight: 600; color: var(--text-light); }
+        .skill-bar-pct { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--primary-color); }
+        .skill-bar-track {
+            height: 5px;
+            background: var(--glass-border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Contribution card */
+        .dev-contribution-card {
+            background: linear-gradient(135deg, rgba(6,182,212,0.08), rgba(139,92,246,0.08));
+            border: 1px solid rgba(6,182,212,0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .dev-contribution-card h4 {
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .contribution-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        .contrib-stat {
+            text-align: center;
+        }
+        .contrib-stat .num {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+        .contrib-stat .lbl {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        /* Social row */
+        .dev-social-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .dev-social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.4rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .dev-social-btn.primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+        .dev-social-btn.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(6,182,212,0.35);
+        }
+        .dev-social-btn.outline {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+        }
+        .dev-social-btn.outline:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+</style>
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Master DSA & C Programming?</h2>
+            <p>Join thousands of students who are already learning with CodeStruct Academy</p>
+            <button class="btn btn-primary" onclick="window.location.href='c-programming.html'">
+                Start Learning Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CodeStruct Academy</h3>
+                <p>Empowering B.Tech students to master C Programming and Data Structures with ease</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="c-programming.html">C Programming</a></li>
+                    <li><a href="data-structures.html">Data Structures</a></li>
+                    <li><a href="notes.html">Notes</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="developer-credit">
+                <p>⚡ Designed &amp; Developed by</p>
+                <h3 class="developer-name">SHAIK LALU BASHA</h3>
+                <p>Complete C Programming &amp; Data Structures Content Prepared by <strong style="color:var(--primary-color)">SHAIK LALU BASHA</strong></p>
+                <p>© 2026 CodeStruct Academy. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="animations.js"></script>
+    <script src="darkmode.js"></script>
+</body>
+</html>

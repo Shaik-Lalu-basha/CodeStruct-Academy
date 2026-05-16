@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - CodeStruct Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>CodeStruct Academy</span>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="c-programming.html">C Programming</a></li>
+                <li><a href="data-structures.html">Data Structures</a></li>
+                <li><a href="notes.html">Notes</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Floating Developer Badge -->
+    <div class="dev-badge">
+        <i class="fas fa-code"></i> Developed by SHAIK LALU BASHA
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span>Contact</span>
+    </div>
+
+    <div class="container">
+        <section class="contact-section">
+            <h1><i class="fas fa-envelope"></i> Get In Touch</h1>
+            <p class="contact-intro">Have questions or suggestions? We'd love to hear from you!</p>
+
+            <div class="contact-content">
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <h2>Send us a Message</h2>
+                    <form class="contact-form" onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject" required placeholder="What is this about?">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" required placeholder="Your message..." rows="5"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info-container">
+                    <h2>Contact Information</h2>
+
+                    <div class="contact-info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Developer</h3>
+                            <p>SHAIK LALU BASHA</p>
+                            <p class="role">Full Stack Developer & Tech Educator</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Email</h3>
+                            <p><a href="mailto:contact@codestructacademy.com">contact@codestructacademy.com</a></p>
+                            <p><a href="mailto:support@codestructacademy.com">support@codestructacademy.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Location</h3>
+                            <p>India</p>
+                            <p>Available for Remote Collaboration</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Phone</h3>
+                            <p><a href="tel:+917993417685">+91 7993417685</a></p>
+                            <p>Available: 9 AM - 6 PM IST</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Follow Us</h3>
+                            <div class="social-links">
+                                <a href="https://github.com" target="_blank" title="GitHub">
+                                    <i class="fab fa-github"></i> GitHub
+                                </a>
+                                <a href="https://linkedin.com" target="_blank" title="LinkedIn">
+                                    <i class="fab fa-linkedin"></i> LinkedIn
+                                </a>
+                                <a href="https://twitter.com" target="_blank" title="Twitter">
+                                    <i class="fab fa-twitter"></i> Twitter
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h3>When will new content be added?</h3>
+                        <p>We regularly update our content with new topics, examples, and exam questions. Follow us for updates!</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Are all resources free?</h3>
+                        <p>Yes! All content on CodeStruct Academy is completely free for all students. We believe in accessible education.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Can I suggest topics?</h3>
+                        <p>Absolutely! We love suggestions. Feel free to contact us with topics you'd like us to cover.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Is this suitable for competitive programming?</h3>
+                        <p>Yes! The content covers many competitive programming fundamentals. It's great for practice.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Can I download the content?</h3>
+                        <p>PDFs and study materials are available for download. You can study offline anytime.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>How can I report bugs or issues?</h3>
+                        <p>Please reach out to us via email or the contact form with details. We'll fix it ASAP!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Response Message -->
+            <div id="successMessage" class="success-message" style="display: none;">
+                <i class="fas fa-check-circle"></i>
+                <p>Thank you for your message! We'll get back to you soon.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CodeStruct Academy</h3>
+                <p>Questions? We're here to help!</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="c-programming.html">C Programming</a></li>
+                    <li><a href="data-structures.html">Data Structures</a></li>
+                    <li><a href="notes.html">Notes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="developer-credit">
+                <p>⚡ Designed & Developed by</p>
+                <h3 class="developer-name">SHAIK LALU BASHA</h3>
+                <p>© 2026 CodeStruct Academy. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="animations.js"></script>
+    <script src="darkmode.js"></script>
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Log form data (in real scenario, send to server)
+            console.log('Form submitted:', { name, email, subject, message });
+            
+            // Reset form
+            document.querySelector('.contact-form').reset();
+            
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.style.display = 'block';
+            
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

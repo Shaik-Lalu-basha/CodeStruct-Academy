@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeStruct Academy - Master DSA & C Programming</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+
+    <!-- ============================================================
+         ENHANCED STYLES - Added on top of existing style.css
+         Does NOT override any existing styles
+    ============================================================ -->
+    <style>
+        /* ── Google Fonts ── */
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;600;700;900&display=swap');
+
+        /* ── CSS Variables (extra, non-conflicting) ── */
+        :root {
+            --accent-gold: #f59e0b;
+            --accent-rose: #f43f5e;
+            --neon-cyan: #00fff7;
+            --neon-purple: #bf5af2;
+            --glass-bg: rgba(255,255,255,0.04);
+            --glass-border: rgba(255,255,255,0.1);
+            --particle-color: rgba(6,182,212,0.6);
+        }
+
+        /* ── Particle Canvas ── */
+        #particle-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+        }
+
+        /* ═══════════════════════════════════════
+           CURSOR GLOW
+        ═══════════════════════════════════════ */
+        .cursor-glow {
+            position: fixed;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            transition: opacity 0.3s;
+        }
+
+        /* ═══════════════════════════════════════
+           SCROLL PROGRESS BAR
+        ═══════════════════════════════════════ */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #06b6d4, #8b5cf6, #f43f5e);
+            z-index: 9999;
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* ═══════════════════════════════════════
+           ANNOUNCEMENT TICKER
+        ═══════════════════════════════════════ */
+        .announcement-bar {
+            background: linear-gradient(90deg, #0f172a, #1e293b, #0f172a);
+            border-bottom: 1px solid rgba(6,182,212,0.3);
+            padding: 0.5rem 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 999;
+        }
+        .ticker-wrap {
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+        .ticker-content {
+            display: flex;
+            gap: 4rem;
+            animation: ticker 30s linear infinite;
+            white-space: nowrap;
+        }
+        .ticker-item {
+            color: var(--primary-color);
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .ticker-item i { color: var(--accent-gold); }
+        @keyframes ticker {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ═══════════════════════════════════════
+           HERO ENHANCEMENTS (layered, non-breaking)
+        ═══════════════════════════════════════ */
+        .hero-bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(6,182,212,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(6,182,212,0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+            animation: gridShift 20s linear infinite;
+        }
+        @keyframes gridShift {
+            0%   { background-position: 0 0; }
+            100% { background-position: 60px 60px; }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(6,182,212,0.12);
+            border: 1px solid rgba(6,182,212,0.4);
+            color: var(--primary-color);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: slideInUp 0.8s ease both;
+            letter-spacing: 1px;
+        }
+        .hero-badge span { color: var(--accent-gold); }
+
+        .hero-code-rain {
+            position: absolute;
+            top: 0; right: 5%;
+            height: 100%;
+            display: flex;
+            gap: 1.5rem;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.12;
+        }
+        .code-column {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            animation: codeRain linear infinite;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--primary-color);
+            writing-mode: vertical-rl;
+            letter-spacing: 8px;
+        }
+        .code-column:nth-child(1) { animation-duration: 8s; }
+        .code-column:nth-child(2) { animation-duration: 12s; animation-delay: -3s; }
+        .code-column:nth-child(3) { animation-duration: 10s; animation-delay: -6s; }
+        .code-column:nth-child(4) { animation-duration: 9s; animation-delay: -1s; }
+        @keyframes codeRain {
+            0%   { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+
+        /* ═══════════════════════════════════════
+           GLOWING STATS COUNTER SECTION
+        ═══════════════════════════════════════ */
+        .stats-enhanced {
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .stats-enhanced::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                rgba(6,182,212,0.05) 0%,
+                rgba(139,92,246,0.05) 50%,
+                rgba(244,63,94,0.03) 100%);
+        }
+        .stats-enhanced-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+        .stat-card-enhanced {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .stat-card-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        .stat-card-enhanced:hover::before { transform: scaleX(1); }
+        .stat-card-enhanced:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(6,182,212,0.4);
+            box-shadow: 0 25px 50px rgba(6,182,212,0.15);
+        }
+        .stat-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .stat-card-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .stat-card-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .stat-glow-ring {
+            position: absolute;
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(6,182,212,0.2), transparent);
+            top: -20px; right: -20px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        /* ═══════════════════════════════════════
+           SKILLS MARQUEE SECTION
+        ═══════════════════════════════════════ */
+        .skills-marquee-section {
+            padding: 3rem 0;
+            background: rgba(6,182,212,0.03);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            overflow: hidden;
+        }
+        .marquee-label {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+        }
+        .marquee-track {
+            display: flex;
+            gap: 2rem;
+            animation: marquee 25s linear infinite;
+            width: max-content;
+        }
+        .marquee-track-reverse {
+            animation-direction: reverse;
+            margin-top: 1rem;
+        }
+        @keyframes marquee {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 0.5rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        .marquee-chip i { color: var(--primary-color); }
+
+        /* ═══════════════════════════════════════
+           DEVELOPER SHOWCASE SECTION (NEW)
+        ═══════════════════════════════════════ */
+        .developer-showcase {
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .developer-showcase::before {
+            content: '';
+            position: absolute;
+            width: 600px; height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139,92,246,0.08), transparent 70%);
+            top: -100px; left: -100px;
+            pointer-events: none;
+        }
+        .developer-showcase::after {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(6,182,212,0.08), transparent 70%);
+            bottom: -100px; right: -50px;
+            pointer-events: none;
+        }
+        .dev-showcase-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Left: Image frame */
+        .dev-image-frame {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dev-image-outer {
+            position: relative;
+            width: 320px; height: 320px;
+        }
+        .dev-image-ring {
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            animation: rotateRing 8s linear infinite;
+        }
+        @keyframes rotateRing {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .dev-image-ring-2 {
+            position: absolute;
+            inset: -20px;
+            border-radius: 50%;
+            border: 1px dashed rgba(6,182,212,0.3);
+            animation: rotateRing 15s linear infinite reverse;
+        }
+        .dev-avatar-circle {
+            width: 320px; height: 320px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border: 3px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        .dev-avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .dev-avatar-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .dev-avatar-placeholder .avatar-icon {
+            font-size: 7rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .dev-avatar-placeholder p {
+            color: var(--text-light);
+            font-size: 0.75rem;
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Floating badges around avatar */
+        .dev-float-badge {
+            position: absolute;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 0.6rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-light);
+            backdrop-filter: blur(10px);
+            white-space: nowrap;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+        .dev-float-badge i { color: var(--primary-color); }
+        .dev-float-badge:nth-child(2) { top: 0; right: -30px; animation-delay: 0.5s; }
+        .dev-float-badge:nth-child(3) { bottom: 20px; right: -40px; animation-delay: 1s; }
+        .dev-float-badge:nth-child(4) { bottom: 40px; left: -30px; animation-delay: 1.5s; }
+        .dev-float-badge:nth-child(5) { top: 10px; left: -20px; animation-delay: 2s; }
+
+        /* Right: Info */
+        .dev-info-right {
+            position: relative;
+        }
+        .dev-section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(139,92,246,0.12);
+            border: 1px solid rgba(139,92,246,0.3);
+            color: var(--secondary-color);
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+        .dev-name-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff 30%, var(--primary-color) 70%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .dev-role-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            opacity: 0.85;
+        }
+        .dev-role-title span {
+            color: var(--accent-gold);
+        }
+        .dev-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        /* Achievement chips */
+        .dev-achievements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        .achievement-chip {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+        .achievement-chip:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        .achievement-chip i { color: var(--accent-gold); }
+
+        /* Skill bars */
+        .dev-skill-bars { margin-bottom: 2.5rem; }
+        .dev-skill-bars h4 {
+            color: var(--text-light);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+        .skill-bar-item { margin-bottom: 1rem; }
+        .skill-bar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.4rem;
+        }
+        .skill-bar-name { font-size: 0.85rem; font-weight: 600; color: var(--text-light); }
+        .skill-bar-pct { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--primary-color); }
+        .skill-bar-track {
+            height: 5px;
+            background: var(--glass-border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Contribution card */
+        .dev-contribution-card {
+            background: linear-gradient(135deg, rgba(6,182,212,0.08), rgba(139,92,246,0.08));
+            border: 1px solid rgba(6,182,212,0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .dev-contribution-card h4 {
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .contribution-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        .contrib-stat {
+            text-align: center;
+        }
+        .contrib-stat .num {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+        .contrib-stat .lbl {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        /* Social row */
+        .dev-social-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .dev-social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.4rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .dev-social-btn.primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+        .dev-social-btn.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(6,182,212,0.35);
+        }
+        .dev-social-btn.outline {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+        }
+        .dev-social-btn.outline:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* ═══════════════════════════════════════
+           TECH STACK SECTION
+        ═══════════════════════════════════════ */
+        .tech-stack-section {
+            padding: 5rem 2rem;
+            background: rgba(6,182,212,0.02);
+        }
+        .tech-stack-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .tech-stack-section .section-title { margin-bottom: 1rem; }
+        .tech-stack-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            font-size: 1rem;
+        }
+        .tech-hexgrid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        .tech-hex-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            width: 150px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+        .tech-hex-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .tech-hex-card:hover::before { opacity: 0.08; }
+        .tech-hex-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            border-color: rgba(6,182,212,0.5);
+            box-shadow: 0 20px 40px rgba(6,182,212,0.15);
+        }
+        .tech-hex-card .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            display: block;
+            position: relative;
+        }
+        .tech-hex-card .tech-name {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .tech-hex-card .tech-level {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--primary-color);
+            margin-top: 0.3rem;
+            position: relative;
+        }
+
+        /* ═══════════════════════════════════════
+           TIMELINE / LEARNING PATH (enhanced)
+        ═══════════════════════════════════════ */
+        .learning-journey {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+        .journey-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .journey-line {
+            position: absolute;
+            left: 50%;
+            top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, transparent, var(--primary-color), transparent);
+            transform: translateX(-50%);
+        }
+        .journey-items { position: relative; }
+        .journey-item {
+            display: grid;
+            grid-template-columns: 1fr 60px 1fr;
+            gap: 1.5rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+        .journey-item:nth-child(even) .journey-content-left { order: 3; }
+        .journey-item:nth-child(even) .journey-content-right { order: 1; }
+
+        .journey-content-left,
+        .journey-content-right {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .journey-content-left:hover,
+        .journey-content-right:hover {
+            border-color: rgba(6,182,212,0.4);
+            box-shadow: 0 10px 30px rgba(6,182,212,0.1);
+        }
+        .journey-content-left.empty,
+        .journey-content-right.empty { background: transparent; border-color: transparent; }
+        .journey-node {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .journey-dot {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(6,182,212,0.4);
+            position: relative;
+            z-index: 1;
+        }
+        .journey-dot::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid rgba(6,182,212,0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .journey-content-left h3,
+        .journey-content-right h3 {
+            color: var(--primary-color);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .journey-content-left p,
+        .journey-content-right p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+        .journey-step-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.3rem;
+        }
+
+        /* ═══════════════════════════════════════
+           CODE SHOWCASE (animated terminal)
+        ═══════════════════════════════════════ */
+        .code-showcase-section {
+            padding: 5rem 2rem;
+            background: rgba(6,182,212,0.02);
+        }
+        .code-showcase-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .code-showcase-text h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .code-showcase-text p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        .code-feature-list { list-style: none; margin-bottom: 2rem; }
+        .code-feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .code-feature-list li:last-child { border-bottom: none; }
+        .code-feature-list li i { color: var(--primary-color); font-size: 0.9rem; }
+
+        /* Terminal window */
+        .terminal-window {
+            background: #0a0e1a;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+        }
+        .terminal-header {
+            background: #141824;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .terminal-dots { display: flex; gap: 0.4rem; }
+        .t-dot {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+        }
+        .t-dot-red { background: #ff5f57; }
+        .t-dot-yellow { background: #febc2e; }
+        .t-dot-green { background: #28c840; }
+        .terminal-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.4);
+            margin-left: auto;
+        }
+        .terminal-body {
+            padding: 1.5rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.82rem;
+            line-height: 2;
+            min-height: 300px;
+            position: relative;
+        }
+        .t-line { display: flex; gap: 0.5rem; }
+        .t-prompt { color: #28c840; }
+        .t-cmd { color: #06b6d4; }
+        .t-output { color: rgba(255,255,255,0.6); padding-left: 1rem; }
+        .t-highlight { color: #febc2e; }
+        .t-success { color: #10b981; }
+        .t-cursor {
+            display: inline-block;
+            width: 8px; height: 16px;
+            background: var(--primary-color);
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+
+        /* ═══════════════════════════════════════
+           TESTIMONIALS ENHANCED
+        ═══════════════════════════════════════ */
+        .testimonials-enhanced {
+            padding: 6rem 2rem;
+        }
+        .testimonials-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .testimonials-grid-enhanced {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .testimonial-card-enhanced {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .testimonial-card-enhanced:hover {
+            border-color: rgba(6,182,212,0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(6,182,212,0.1);
+        }
+        .testimonial-card-enhanced::before {
+            content: '"';
+            position: absolute;
+            top: 1rem; right: 1.5rem;
+            font-size: 5rem;
+            font-family: Georgia, serif;
+            color: rgba(6,182,212,0.1);
+            line-height: 1;
+        }
+        .t-stars { display: flex; gap: 0.2rem; margin-bottom: 1rem; }
+        .t-stars i { color: var(--accent-gold); font-size: 0.85rem; }
+        .t-text {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        .t-author { display: flex; align-items: center; gap: 1rem; }
+        .t-avatar {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        .t-author-info .t-name { font-weight: 700; font-size: 0.9rem; color: var(--text-dark); }
+        .t-author-info .t-role { font-size: 0.75rem; color: var(--text-light); }
+
+        /* ═══════════════════════════════════════
+           NEWSLETTER / CTA ENHANCED
+        ═══════════════════════════════════════ */
+        .newsletter-section {
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .newsletter-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                rgba(6,182,212,0.1) 0%,
+                rgba(139,92,246,0.1) 50%,
+                rgba(244,63,94,0.05) 100%);
+        }
+        .newsletter-inner {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .newsletter-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(244,63,94,0.12);
+            border: 1px solid rgba(244,63,94,0.3);
+            color: var(--accent-rose);
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+        .newsletter-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .newsletter-subtitle {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.85rem 1.2rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-dark);
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .newsletter-form input:focus { border-color: var(--primary-color); }
+        .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+        .newsletter-privacy {
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        /* ═══════════════════════════════════════
+           BACK TO TOP BUTTON
+        ═══════════════════════════════════════ */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            z-index: 998;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(6,182,212,0.3);
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .back-to-top:hover { transform: translateY(-3px) scale(1.1); }
+
+        /* ═══════════════════════════════════════
+           INTERSECTION OBSERVER ANIMATIONS
+        ═══════════════════════════════════════ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal-left.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal-right.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ═══════════════════════════════════════
+           RESPONSIVE OVERRIDES FOR NEW SECTIONS
+        ═══════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            .stats-enhanced-grid { grid-template-columns: repeat(2, 1fr); }
+            .dev-showcase-inner { grid-template-columns: 1fr; text-align: center; }
+            .dev-image-frame { justify-content: center; margin-bottom: 2rem; }
+            .dev-image-outer { width: 260px; height: 260px; }
+            .dev-avatar-circle { width: 260px; height: 260px; }
+            .dev-float-badge { display: none; }
+            .dev-achievements, .dev-social-row { justify-content: center; }
+            .code-showcase-inner { grid-template-columns: 1fr; }
+            .testimonials-grid-enhanced { grid-template-columns: 1fr 1fr; }
+            .journey-line { display: none; }
+            .journey-item { grid-template-columns: 1fr; }
+            .journey-content-left.empty,
+            .journey-content-right.empty { display: none; }
+            .journey-node { justify-content: flex-start; }
+        }
+        @media (max-width: 768px) {
+            .dev-name-title { font-size: 2rem; }
+            .stats-enhanced-grid { grid-template-columns: 1fr 1fr; }
+            .testimonials-grid-enhanced { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+            .newsletter-form input, .newsletter-form .btn { width: 100%; }
+        }
+        @media (max-width: 480px) {
+            .stats-enhanced-grid { grid-template-columns: 1fr; }
+            .tech-hexgrid { gap: 1rem; }
+            .tech-hex-card { width: 120px; padding: 1.2rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Cursor Glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Announcement Ticker -->
+    <div class="announcement-bar">
+        <div class="ticker-wrap">
+            <div class="ticker-content" id="tickerContent">
+                <span class="ticker-item"><i class="fas fa-star"></i> New: Trees & Graph Algorithms Added!</span>
+                <span class="ticker-item"><i class="fas fa-fire"></i> 1000+ Students Already Enrolled</span>
+                <span class="ticker-item"><i class="fas fa-graduation-cap"></i> Semester Exam Tips Now Available</span>
+                <span class="ticker-item"><i class="fas fa-bolt"></i> Free PDF Notes — Download Now!</span>
+                <span class="ticker-item"><i class="fas fa-code"></i> C Programming Masterclass Updated</span>
+                <span class="ticker-item"><i class="fas fa-diagram-project"></i> Data Structures Visualizations Live</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="ticker-item"><i class="fas fa-star"></i> New: Trees & Graph Algorithms Added!</span>
+                <span class="ticker-item"><i class="fas fa-fire"></i> 1000+ Students Already Enrolled</span>
+                <span class="ticker-item"><i class="fas fa-graduation-cap"></i> Semester Exam Tips Now Available</span>
+                <span class="ticker-item"><i class="fas fa-bolt"></i> Free PDF Notes — Download Now!</span>
+                <span class="ticker-item"><i class="fas fa-code"></i> C Programming Masterclass Updated</span>
+                <span class="ticker-item"><i class="fas fa-diagram-project"></i> Data Structures Visualizations Live</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>CodeStruct Academy</span>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="c-programming.html">C Programming</a></li>
+                <li><a href="data-structures.html">Data Structures</a></li>
+                <li><a href="notes.html">Notes</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Floating Developer Badge -->
+    <div class="dev-badge">
+        <i class="fas fa-code"></i> Developed by SHAIK LALU BASHA
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="stars"></div>
+        <!-- Code Rain -->
+        <div class="hero-code-rain">
+            <div class="code-column">int main() { return 0; } struct Node { int data; }; void push(int n); for(;;) { sort(); }</div>
+            <div class="code-column">printf("Hello"); scanf("%d", &n); malloc(size); free(ptr); O(n log n); BFS DFS</div>
+            <div class="code-column">while(head) { head=head->next; } if(stack.empty()) return; queue.push(x);</div>
+            <div class="code-column">typedef struct { int key; } Hash; void merge(int[]); int binary(int[],int);</div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-bolt"></i> B.Tech Semester <span>Exam Ready</span> Platform</div>
+            <h1 class="hero-title">
+                <span class="typing-text">Master DSA & C Programming</span>
+            </h1>
+            <p class="hero-subtitle">Learn Smart. Score Better. Crack Your Exams 🚀</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="window.location.href='c-programming.html'">
+                    Start Learning <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn btn-secondary" onclick="window.location.href='about.html'">
+                    Learn More
+                </button>
+            </div>
+        </div>
+        <div class="hero-animation">
+            <div class="floating-card card-1">
+                <i class="fas fa-code"></i>
+                <p>C Programming</p>
+            </div>
+            <div class="floating-card card-2">
+                <i class="fas fa-sitemap"></i>
+                <p>Data Structures</p>
+            </div>
+            <div class="floating-card card-3">
+                <i class="fas fa-diagram-project"></i>
+                <p>Flowcharts</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SKILLS MARQUEE (NEW) ── -->
+    <div class="skills-marquee-section">
+        <p class="marquee-label">Technologies & Topics Covered</p>
+        <div style="overflow:hidden">
+            <div class="marquee-track">
+                <span class="marquee-chip"><i class="fas fa-code"></i>C Language</span>
+                <span class="marquee-chip"><i class="fas fa-layer-group"></i>Stacks</span>
+                <span class="marquee-chip"><i class="fas fa-sitemap"></i>Binary Trees</span>
+                <span class="marquee-chip"><i class="fas fa-link"></i>Linked Lists</span>
+                <span class="marquee-chip"><i class="fas fa-sort"></i>Sorting Algorithms</span>
+                <span class="marquee-chip"><i class="fas fa-search"></i>Searching</span>
+                <span class="marquee-chip"><i class="fas fa-project-diagram"></i>Graphs</span>
+                <span class="marquee-chip"><i class="fas fa-server"></i>Queues</span>
+                <span class="marquee-chip"><i class="fas fa-hashtag"></i>Hashing</span>
+                <span class="marquee-chip"><i class="fas fa-memory"></i>Pointers</span>
+                <span class="marquee-chip"><i class="fas fa-file-code"></i>File I/O</span>
+                <span class="marquee-chip"><i class="fas fa-infinity"></i>Recursion</span>
+                <!-- duplicate -->
+                <span class="marquee-chip"><i class="fas fa-code"></i>C Language</span>
+                <span class="marquee-chip"><i class="fas fa-layer-group"></i>Stacks</span>
+                <span class="marquee-chip"><i class="fas fa-sitemap"></i>Binary Trees</span>
+                <span class="marquee-chip"><i class="fas fa-link"></i>Linked Lists</span>
+                <span class="marquee-chip"><i class="fas fa-sort"></i>Sorting Algorithms</span>
+                <span class="marquee-chip"><i class="fas fa-search"></i>Searching</span>
+                <span class="marquee-chip"><i class="fas fa-project-diagram"></i>Graphs</span>
+                <span class="marquee-chip"><i class="fas fa-server"></i>Queues</span>
+                <span class="marquee-chip"><i class="fas fa-hashtag"></i>Hashing</span>
+                <span class="marquee-chip"><i class="fas fa-memory"></i>Pointers</span>
+                <span class="marquee-chip"><i class="fas fa-file-code"></i>File I/O</span>
+                <span class="marquee-chip"><i class="fas fa-infinity"></i>Recursion</span>
+            </div>
+        </div>
+        <div style="overflow:hidden; margin-top:0.75rem">
+            <div class="marquee-track marquee-track-reverse">
+                <span class="marquee-chip"><i class="fas fa-brain"></i>Dynamic Prog.</span>
+                <span class="marquee-chip"><i class="fas fa-tree"></i>AVL Trees</span>
+                <span class="marquee-chip"><i class="fas fa-route"></i>Dijkstra's Algorithm</span>
+                <span class="marquee-chip"><i class="fas fa-puzzle-piece"></i>Greedy</span>
+                <span class="marquee-chip"><i class="fas fa-divide"></i>Divide & Conquer</span>
+                <span class="marquee-chip"><i class="fas fa-table"></i>Arrays</span>
+                <span class="marquee-chip"><i class="fas fa-font"></i>Strings</span>
+                <span class="marquee-chip"><i class="fas fa-cubes"></i>Structs</span>
+                <span class="marquee-chip"><i class="fas fa-network-wired"></i>Heap</span>
+                <span class="marquee-chip"><i class="fas fa-compress-alt"></i>Backtracking</span>
+                <!-- duplicate -->
+                <span class="marquee-chip"><i class="fas fa-brain"></i>Dynamic Prog.</span>
+                <span class="marquee-chip"><i class="fas fa-tree"></i>AVL Trees</span>
+                <span class="marquee-chip"><i class="fas fa-route"></i>Dijkstra's Algorithm</span>
+                <span class="marquee-chip"><i class="fas fa-puzzle-piece"></i>Greedy</span>
+                <span class="marquee-chip"><i class="fas fa-divide"></i>Divide & Conquer</span>
+                <span class="marquee-chip"><i class="fas fa-table"></i>Arrays</span>
+                <span class="marquee-chip"><i class="fas fa-font"></i>Strings</span>
+                <span class="marquee-chip"><i class="fas fa-cubes"></i>Structs</span>
+                <span class="marquee-chip"><i class="fas fa-network-wired"></i>Heap</span>
+                <span class="marquee-chip"><i class="fas fa-compress-alt"></i>Backtracking</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose CodeStruct Academy?</h2>
+            <div class="features-grid">
+                <div class="feature-card reveal" data-aos="fade-up">
+                    <div class="feature-icon"><i class="fas fa-book"></i></div>
+                    <h3>Comprehensive Content</h3>
+                    <p>Complete C Programming and Data Structures tutorials with real-world examples</p>
+                </div>
+                <div class="feature-card reveal" data-aos="fade-up">
+                    <div class="feature-icon"><i class="fas fa-diagram-project"></i></div>
+                    <h3>Flowcharts & Diagrams</h3>
+                    <p>Visual flowcharts and diagrams for better understanding of concepts</p>
+                </div>
+                <div class="feature-card reveal" data-aos="fade-up">
+                    <div class="feature-icon"><i class="fas fa-question"></i></div>
+                    <h3>Exam Questions</h3>
+                    <p>2 Marks & 10 Marks exam questions with detailed solutions</p>
+                </div>
+                <div class="feature-card reveal" data-aos="fade-up">
+                    <div class="feature-icon"><i class="fas fa-code"></i></div>
+                    <h3>Code Examples</h3>
+                    <p>Real code examples with output and complexity analysis</p>
+                </div>
+                <div class="feature-card reveal" data-aos="fade-up">
+                    <div class="feature-icon"><i class="fas fa-file-pdf"></i></div>
+                    <h3>Downloadable Notes</h3>
+                    <p>High-quality PDF notes for offline learning and revision</p>
+                </div>
+                <div class="feature-card reveal" data-aos="fade-up">
+                    <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Perfect learning experience on desktop, tablet, and mobile devices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Topics Section -->
+    <section class="topics">
+        <div class="container">
+            <h2 class="section-title">Popular Topics</h2>
+            <div class="topics-grid">
+                <div class="topic-card reveal" data-aos="zoom-in">
+                    <div class="topic-icon">📘</div>
+                    <h3>Introduction to C</h3>
+                    <p>Basics of C programming language</p>
+                    <a href="c-programming.html#intro-to-c" class="topic-link">Explore →</a>
+                </div>
+                <div class="topic-card reveal" data-aos="zoom-in">
+                    <div class="topic-icon">🔢</div>
+                    <h3>Variables & Data Types</h3>
+                    <p>Understanding variables and data types in C</p>
+                    <a href="c-programming.html#variables" class="topic-link">Explore →</a>
+                </div>
+                <div class="topic-card reveal" data-aos="zoom-in">
+                    <div class="topic-icon">🔄</div>
+                    <h3>Loops & Control Flow</h3>
+                    <p>Master loops and conditional statements</p>
+                    <a href="c-programming.html#loops" class="topic-link">Explore →</a>
+                </div>
+                <div class="topic-card reveal" data-aos="zoom-in">
+                    <div class="topic-icon">📚</div>
+                    <h3>Arrays & Strings</h3>
+                    <p>Learn arrays and string manipulation</p>
+                    <a href="c-programming.html#arrays" class="topic-link">Explore →</a>
+                </div>
+                <div class="topic-card reveal" data-aos="zoom-in">
+                    <div class="topic-icon">⛓️</div>
+                    <h3>Linked Lists</h3>
+                    <p>Master the fundamentals of linked lists</p>
+                    <a href="data-structures.html#linked-list" class="topic-link">Explore →</a>
+                </div>
+                <div class="topic-card reveal" data-aos="zoom-in">
+                    <div class="topic-icon">🌳</div>
+                    <h3>Trees & Graphs</h3>
+                    <p>Complex data structures explained simply</p>
+                    <a href="data-structures.html#trees" class="topic-link">Explore →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── ENHANCED STATS (replaces plain stats section visually, in addition to it) ── -->
+    <section class="stats-enhanced">
+        <div class="stats-enhanced-grid">
+            <div class="stat-card-enhanced reveal">
+                <div class="stat-glow-ring"></div>
+                <span class="stat-card-icon">📚</span>
+                <span class="stat-card-number" data-target="50" data-suffix="+">0</span>
+                <span class="stat-card-label">Comprehensive Topics</span>
+            </div>
+            <div class="stat-card-enhanced reveal">
+                <div class="stat-glow-ring"></div>
+                <span class="stat-card-icon">💻</span>
+                <span class="stat-card-number" data-target="500" data-suffix="+">0</span>
+                <span class="stat-card-label">Code Examples</span>
+            </div>
+            <div class="stat-card-enhanced reveal">
+                <div class="stat-glow-ring"></div>
+                <span class="stat-card-icon">❓</span>
+                <span class="stat-card-number" data-target="100" data-suffix="+">0</span>
+                <span class="stat-card-label">Interview Questions</span>
+            </div>
+            <div class="stat-card-enhanced reveal">
+                <div class="stat-glow-ring"></div>
+                <span class="stat-card-icon">🎓</span>
+                <span class="stat-card-number" data-target="1000" data-suffix="+">0</span>
+                <span class="stat-card-label">Happy Students</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CODE SHOWCASE (NEW) ── -->
+    <section class="code-showcase-section">
+        <div class="code-showcase-inner">
+            <div class="code-showcase-text reveal-left">
+                <h2>Learn by Doing,<br>Not Just Reading</h2>
+                <p>Every concept at CodeStruct Academy comes with live code examples, animated diagrams, and step-by-step execution walkthroughs so you truly understand how your code runs.</p>
+                <ul class="code-feature-list">
+                    <li><i class="fas fa-check-circle"></i> Complete C programs with annotated output</li>
+                    <li><i class="fas fa-check-circle"></i> Complexity analysis (Time & Space) for every algorithm</li>
+                    <li><i class="fas fa-check-circle"></i> Visual memory diagrams for pointers & structs</li>
+                    <li><i class="fas fa-check-circle"></i> Step-by-step flowcharts for all control flows</li>
+                    <li><i class="fas fa-check-circle"></i> Exam-pattern questions after every topic</li>
+                </ul>
+                <button class="btn btn-primary" onclick="window.location.href='c-programming.html'">
+                    Explore C Programming <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="reveal-right">
+                <div class="terminal-window">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <div class="t-dot t-dot-red"></div>
+                            <div class="t-dot t-dot-yellow"></div>
+                            <div class="t-dot t-dot-green"></div>
+                        </div>
+                        <div class="terminal-title">codestruct_academy.c</div>
+                    </div>
+                    <div class="terminal-body" id="terminalBody">
+                        <!-- JS will type this in -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── TECH STACK / TOPICS COVERED ── -->
+    <section class="tech-stack-section">
+        <div class="tech-stack-inner">
+            <h2 class="section-title reveal">Topics We Cover</h2>
+            <p class="tech-stack-subtitle reveal">From fundamentals to advanced — everything your semester needs</p>
+            <div class="tech-hexgrid">
+                <div class="tech-hex-card reveal"><span class="tech-icon">⚡</span><div class="tech-name">C Basics</div><div class="tech-level">Beginner</div></div>
+                <div class="tech-hex-card reveal"><span class="tech-icon">📍</span><div class="tech-name">Pointers</div><div class="tech-level">Intermediate</div></div>
+                <div class="tech-hex-card reveal"><span class="tech-icon">🔗</span><div class="tech-name">Linked Lists</div><div class="tech-level">Intermediate</div></div>
+                <div class="tech-hex-card reveal"><span class="tech-icon">📦</span><div class="tech-name">Stacks</div><div class="tech-level">Intermediate</div></div>
+                <div class="tech-hex-card reveal"><span class="tech-icon">🚶</span><div class="tech-name">Queues</div><div class="tech-level">Intermediate</div></div>
+                <div class="tech-hex-card reveal"><span class="tech-icon">🌳</span><div class="tech-name">Trees</div><div class="tech-level">Advanced</div></div>
+                <div class="tech-hex-card reveal"><span class="tech-icon">🕸️</span><div class="tech-name">Graphs</div><div class="tech-level">Advanced</div></div>
+                <div class="tech-hex-card reveal"><span class="tech-icon">🔀</span><div class="tech-name">Sorting</div><div class="tech-level">Core</div></div>
+                <div class="tech-hex-card reveal"><span class="tech-icon">🔍</span><div class="tech-name">Searching</div><div class="tech-level">Core</div></div>
+                <div class="tech-hex-card reveal"><span class="tech-icon">#️⃣</span><div class="tech-name">Hashing</div><div class="tech-level">Advanced</div></div>
+                <div class="tech-hex-card reveal"><span class="tech-icon">♻️</span><div class="tech-name">Recursion</div><div class="tech-level">Core</div></div>
+                <div class="tech-hex-card reveal"><span class="tech-icon">🧠</span><div class="tech-name">DP</div><div class="tech-level">Advanced</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── LEARNING JOURNEY ── -->
+    <section class="learning-journey">
+        <div class="journey-inner">
+            <h2 class="section-title reveal">Your Learning Journey</h2>
+            <div class="journey-line"></div>
+            <div class="journey-items">
+
+                <div class="journey-item">
+                    <div class="journey-content-left reveal-left">
+                        <div class="journey-step-num">STEP 01</div>
+                        <h3>Start with C Fundamentals</h3>
+                        <p>Variables, data types, operators, loops, functions — get solid foundations before moving to complex topics.</p>
+                    </div>
+                    <div class="journey-node"><div class="journey-dot">🚀</div></div>
+                    <div class="journey-content-right empty"></div>
+                </div>
+
+                <div class="journey-item">
+                    <div class="journey-content-left empty"></div>
+                    <div class="journey-node"><div class="journey-dot">📚</div></div>
+                    <div class="journey-content-right reveal-right">
+                        <div class="journey-step-num">STEP 02</div>
+                        <h3>Master Arrays & Pointers</h3>
+                        <p>Deep-dive into memory management, pointer arithmetic, and array manipulation with visual diagrams.</p>
+                    </div>
+                </div>
+
+                <div class="journey-item">
+                    <div class="journey-content-left reveal-left">
+                        <div class="journey-step-num">STEP 03</div>
+                        <h3>Explore Data Structures</h3>
+                        <p>Linked lists, stacks, queues, trees, and graphs — each with animations and exam-ready explanations.</p>
+                    </div>
+                    <div class="journey-node"><div class="journey-dot">🌳</div></div>
+                    <div class="journey-content-right empty"></div>
+                </div>
+
+                <div class="journey-item">
+                    <div class="journey-content-left empty"></div>
+                    <div class="journey-node"><div class="journey-dot">⚡</div></div>
+                    <div class="journey-content-right reveal-right">
+                        <div class="journey-step-num">STEP 04</div>
+                        <h3>Crack Algorithms</h3>
+                        <p>Sorting, searching, hashing, recursion, dynamic programming — with complexity analysis and code.</p>
+                    </div>
+                </div>
+
+                <div class="journey-item">
+                    <div class="journey-content-left reveal-left">
+                        <div class="journey-step-num">STEP 05</div>
+                        <h3>Ace Your Exams & Interviews</h3>
+                        <p>Practice 2-mark and 10-mark questions, download PDF notes, and walk into your exam fully prepared.</p>
+                    </div>
+                    <div class="journey-node"><div class="journey-dot">🏆</div></div>
+                    <div class="journey-content-right empty"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">Student Benefits</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item reveal">
+                    <h4>✅ Easy to Understand</h4>
+                    <p>Simplified explanations perfect for beginners</p>
+                </div>
+                <div class="benefit-item reveal">
+                    <h4>✅ Exam Focused</h4>
+                    <p>Content designed specifically for semester exams</p>
+                </div>
+                <div class="benefit-item reveal">
+                    <h4>✅ Interview Ready</h4>
+                    <p>Placement preparation with real interview questions</p>
+                </div>
+                <div class="benefit-item reveal">
+                    <h4>✅ Practice Problems</h4>
+                    <p>Multiple choice and descriptive questions with solutions</p>
+                </div>
+                <div class="benefit-item reveal">
+                    <h4>✅ Free Resources</h4>
+                    <p>All content available free for all students</p>
+                </div>
+                <div class="benefit-item reveal">
+                    <h4>✅ Always Updated</h4>
+                    <p>Content regularly updated with new topics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         DEVELOPER SHOWCASE SECTION — SHAIK LALU BASHA
+    ══════════════════════════════════════════════════ -->
+    <section class="developer-showcase">
+        <div class="dev-showcase-inner">
+
+            <!-- Left: Image -->
+            <div class="dev-image-frame reveal-left">
+                <div class="dev-image-outer">
+                    <div class="dev-image-ring"></div>
+                    <div class="dev-image-ring-2"></div>
+                    <div class="dev-avatar-circle">
+                        <!--
+                            To use your real photo, replace the placeholder below with:
+                            <img src="your-photo.jpg" alt="Shaik Lalu Basha" />
+                            and remove the dev-avatar-placeholder div.
+                        -->
+                        <div class="dev-avatar-placeholder">
+                            <i class="fas fa-user-graduate avatar-icon"></i>
+                            <p>[ Your Photo Here ]</p>
+                        </div>
+                    </div>
+                    <!-- Floating badges -->
+                    <div class="dev-float-badge"><i class="fas fa-code"></i> C Expert</div>
+                    <div class="dev-float-badge"><i class="fas fa-sitemap"></i> DSA Guru</div>
+                    <div class="dev-float-badge"><i class="fas fa-graduation-cap"></i> B.Tech</div>
+                    <div class="dev-float-badge"><i class="fas fa-star"></i> Educator</div>
+                </div>
+            </div>
+
+            <!-- Right: Info -->
+            <div class="dev-info-right reveal-right">
+                <div class="dev-section-tag"><i class="fas fa-user-circle"></i> Meet the Creator</div>
+                <h2 class="dev-name-title">SHAIK<br>LALU BASHA</h2>
+                <div class="dev-role-title">
+                    <span>// </span>Developer &amp; Educator · C &amp; Data Structures <span>Expert</span>
+                </div>
+                <p class="dev-description">
+                    This entire CodeStruct Academy — every note, every code snippet, every flowchart,
+                    and every exam question — was meticulously researched, designed, and built by
+                    <strong style="color:var(--primary-color)">Shaik Lalu Basha</strong>. Passionate
+                    about making complex C Programming and Data Structures concepts accessible to every
+                    B.Tech student, he crafted this platform to bridge the gap between textbook theory
+                    and real exam performance.
+                </p>
+
+                <!-- Achievements -->
+                <div class="dev-achievements">
+                    <div class="achievement-chip"><i class="fas fa-laptop-code"></i> Full-Stack Web Dev</div>
+                    <div class="achievement-chip"><i class="fas fa-book-open"></i> DSA Content Creator</div>
+                    <div class="achievement-chip"><i class="fas fa-chalkboard-teacher"></i> Student Mentor</div>
+                    <div class="achievement-chip"><i class="fas fa-file-pdf"></i> PDF Notes Author</div>
+                    <div class="achievement-chip"><i class="fas fa-trophy"></i> B.Tech Topper</div>
+                </div>
+
+                <!-- Contribution stats -->
+                <div class="dev-contribution-card">
+                    <h4><i class="fas fa-chart-bar"></i> &nbsp; Platform Contributions</h4>
+                    <div class="contribution-stats">
+                        <div class="contrib-stat"><span class="num">50+</span><span class="lbl">Topics Written</span></div>
+                        <div class="contrib-stat"><span class="num">500+</span><span class="lbl">Code Examples</span></div>
+                        <div class="contrib-stat"><span class="num">100+</span><span class="lbl">Exam Q&amp;As</span></div>
+                    </div>
+                </div>
+
+                <!-- Skill bars -->
+                <div class="dev-skill-bars">
+                    <h4>Core Expertise</h4>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header"><span class="skill-bar-name">C Programming</span><span class="skill-bar-pct">95%</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header"><span class="skill-bar-name">Data Structures & Algorithms</span><span class="skill-bar-pct">92%</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header"><span class="skill-bar-name">Web Development</span><span class="skill-bar-pct">88%</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+                    </div>
+                    <div class="skill-bar-item">
+                        <div class="skill-bar-header"><span class="skill-bar-name">Technical Writing</span><span class="skill-bar-pct">90%</span></div>
+                        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+                    </div>
+                </div>
+
+                <!-- Social links -->
+                <div class="dev-social-row">
+                    <a href="https://github.com" target="_blank" class="dev-social-btn primary"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://linkedin.com" target="_blank" class="dev-social-btn outline"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                    <a href="contact.html" class="dev-social-btn outline"><i class="fas fa-envelope"></i> Contact</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── TESTIMONIALS (NEW) ── -->
+    <section class="testimonials-enhanced">
+        <div class="testimonials-inner">
+            <h2 class="section-title reveal">What Students Say</h2>
+            <div class="testimonials-grid-enhanced">
+                <div class="testimonial-card-enhanced reveal">
+                    <div class="t-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="t-text">"CodeStruct Academy saved my semester! The flowcharts for linked lists finally made pointers click for me. Got 85+ in my DS exam!"</p>
+                    <div class="t-author">
+                        <div class="t-avatar">R</div>
+                        <div class="t-author-info">
+                            <div class="t-name">Rahul S.</div>
+                            <div class="t-role">CSE 2nd Year, JNTUH</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card-enhanced reveal">
+                    <div class="t-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="t-text">"The 2-mark and 10-mark exam questions were exactly what appeared in my university exam. This platform is a gem for B.Tech students."</p>
+                    <div class="t-author">
+                        <div class="t-avatar">P</div>
+                        <div class="t-author-info">
+                            <div class="t-name">Priya K.</div>
+                            <div class="t-role">IT 3rd Year, Osmania</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card-enhanced reveal">
+                    <div class="t-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="t-text">"I was struggling with trees and graphs. The visual explanations here are 10x better than my textbook. Cleared my backlog paper because of this!"</p>
+                    <div class="t-author">
+                        <div class="t-avatar">A</div>
+                        <div class="t-author-info">
+                            <div class="t-name">Aditya M.</div>
+                            <div class="t-role">ECE 2nd Year, KU</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── NEWSLETTER / STAY UPDATED ── -->
+    <section class="newsletter-section">
+        <div class="newsletter-bg"></div>
+        <div class="newsletter-inner reveal">
+            <div class="newsletter-badge"><i class="fas fa-bell"></i> Stay Updated</div>
+            <h2 class="newsletter-title">Never Miss a New Topic</h2>
+            <p class="newsletter-subtitle">Get notified when new notes, code examples, and exam questions are added.</p>
+            <div class="newsletter-form">
+                <input type="email" id="newsletterEmail" placeholder="your.email@college.edu" />
+                <button class="btn btn-primary" onclick="handleNewsletter()">
+                    <i class="fas fa-paper-plane"></i> Subscribe
+                </button>
+            </div>
+            <p class="newsletter-privacy"><i class="fas fa-lock"></i> No spam. Unsubscribe anytime. 100% free.</p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Master DSA & C Programming?</h2>
+            <p>Join thousands of students who are already learning with CodeStruct Academy</p>
+            <button class="btn btn-primary" onclick="window.location.href='c-programming.html'">
+                Start Learning Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CodeStruct Academy</h3>
+                <p>Empowering B.Tech students to master C Programming and Data Structures with ease</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="c-programming.html">C Programming</a></li>
+                    <li><a href="data-structures.html">Data Structures</a></li>
+                    <li><a href="notes.html">Notes</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="developer-credit">
+                <p>⚡ Designed &amp; Developed by</p>
+                <h3 class="developer-name">SHAIK LALU BASHA</h3>
+                <p>Complete C Programming &amp; Data Structures Content Prepared by <strong style="color:var(--primary-color)">SHAIK LALU BASHA</strong></p>
+                <p>© 2026 CodeStruct Academy. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="animations.js"></script>
+    <script src="darkmode.js"></script>
+
+    <!-- ============================================================
+         ENHANCED JAVASCRIPT — All new features, index.html only
+    ============================================================ -->
+    <script>
+    // ── Scroll Progress ──────────────────────────────────────────
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        document.getElementById('scrollProgress').style.width = pct + '%';
+
+        // Back to top visibility
+        const btn = document.getElementById('backToTop');
+        if (scrollTop > 400) btn.classList.add('visible');
+        else btn.classList.remove('visible');
+    });
+
+    // ── Cursor Glow ───────────────────────────────────────────────
+    const glow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', e => {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top  = e.clientY + 'px';
+    });
+
+    // ── Particle Canvas ───────────────────────────────────────────
+    (function initParticles() {
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width  = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x  = Math.random() * canvas.width;
+                this.y  = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = (Math.random() - 0.5) * 0.4;
+                this.r  = Math.random() * 2 + 0.5;
+                this.alpha = Math.random() * 0.6 + 0.2;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = '#06b6d4';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+        function drawLines() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if (dist < 120) {
+                        ctx.save();
+                        ctx.globalAlpha = (1 - dist/120) * 0.15;
+                        ctx.strokeStyle = '#06b6d4';
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+            }
+        }
+
+        function loop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            drawLines();
+            requestAnimationFrame(loop);
+        }
+        loop();
+    })();
+
+    // ── Intersection Observer (reveal on scroll) ──────────────────
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                // stagger delay
+                const delay = (i % 4) * 80;
+                setTimeout(() => entry.target.classList.add('revealed'), delay);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Animated Counter ─────────────────────────────────────────
+    function animateCounter(el, target, suffix, duration) {
+        let start = 0;
+        const step = target / (duration / 16);
+        const timer = setInterval(() => {
+            start = Math.min(start + step, target);
+            el.textContent = Math.floor(start) + suffix;
+            if (start >= target) clearInterval(timer);
+        }, 16);
+    }
+    const counterObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                animateCounter(el, +el.dataset.target, el.dataset.suffix || '', 1800);
+                counterObs.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-card-number').forEach(el => counterObs.observe(el));
+
+    // ── Skill Bars ────────────────────────────────────────────────
+    const barObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                    setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 300);
+                });
+                barObs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+    const skillSection = document.querySelector('.dev-skill-bars');
+    if (skillSection) barObs.observe(skillSection);
+
+    // ── Terminal Typewriter ───────────────────────────────────────
+    const termLines = [
+        { type: 'cmd',    text: 'gcc -o hello hello.c' },
+        { type: 'output', text: 'Compiling... ✓' },
+        { type: 'cmd',    text: './hello' },
+        { type: 'hi',     text: 'Hello, B.Tech Student! 🎓' },
+        { type: 'cmd',    text: 'run linked_list.c' },
+        { type: 'output', text: 'Node 1 → Node 2 → Node 3 → NULL' },
+        { type: 'cmd',    text: 'analyze complexity' },
+        { type: 'hi',     text: 'Bubble Sort: O(n²) | Merge Sort: O(n log n)' },
+        { type: 'cmd',    text: '_' },
+    ];
+
+    async function typeTerminal() {
+        const body = document.getElementById('terminalBody');
+        if (!body) return;
+        body.innerHTML = '';
+        for (const line of termLines) {
+            await new Promise(r => setTimeout(r, 400));
+            const div = document.createElement('div');
+            div.className = 't-line';
+
+            if (line.type === 'cmd') {
+                div.innerHTML = `<span class="t-prompt">$</span><span class="t-cmd"> ${line.text}</span>`;
+                if (line.text === '_') {
+                    div.innerHTML = `<span class="t-prompt">$</span><span class="t-cursor"></span>`;
+                }
+            } else if (line.type === 'output') {
+                div.innerHTML = `<span class="t-output">${line.text}</span>`;
+            } else {
+                div.innerHTML = `<span class="t-success">${line.text}</span>`;
+            }
+            body.appendChild(div);
+            body.scrollTop = body.scrollHeight;
+            await new Promise(r => setTimeout(r, 60 * line.text.length));
+        }
+        // Restart after 4s
+        setTimeout(typeTerminal, 4000);
+    }
+
+    const termObs = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+            typeTerminal();
+            termObs.disconnect();
+        }
+    }, { threshold: 0.3 });
+    const termEl = document.getElementById('terminalBody');
+    if (termEl) termObs.observe(termEl.closest('.terminal-window'));
+
+    // ── Newsletter ────────────────────────────────────────────────
+    function handleNewsletter() {
+        const input = document.getElementById('newsletterEmail');
+        const email = input.value.trim();
+        if (!email || !email.includes('@')) {
+            input.style.borderColor = '#f43f5e';
+            input.placeholder = 'Please enter a valid email!';
+            setTimeout(() => {
+                input.style.borderColor = '';
+                input.placeholder = 'your.email@college.edu';
+            }, 2000);
+            return;
+        }
+        input.value = '';
+        input.placeholder = '✅ Thanks! You are subscribed!';
+        input.style.borderColor = '#10b981';
+        setTimeout(() => {
+            input.placeholder = 'your.email@college.edu';
+            input.style.borderColor = '';
+        }, 3000);
+    }
+
+    // ── Existing toggleMenu / toggleTheme (kept as stubs if app.js is missing) ──
+    if (typeof toggleMenu === 'undefined') {
+        window.toggleMenu = function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        };
+    }
+    if (typeof toggleTheme === 'undefined') {
+        window.toggleTheme = function() {
+            const body = document.body;
+            const isDark = body.getAttribute('data-theme') !== 'light';
+            body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            const icon = document.querySelector('.theme-toggle i');
+            if (icon) icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        };
+    }
+    </script>
+</body>
+</html>

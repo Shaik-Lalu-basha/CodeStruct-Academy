@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structures - CodeStruct Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>CodeStruct Academy</span>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="c-programming.html">C Programming</a></li>
+                <li><a href="data-structures.html" class="active">Data Structures</a></li>
+                <li><a href="notes.html">Notes</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Floating Developer Badge -->
+    <div class="dev-badge">
+        <i class="fas fa-code"></i> Developed by SHAIK LALU BASHA
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span>Data Structures</span>
+    </div>
+
+    <div class="container-main">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h3>Data Structure Topics</h3>
+            <ul class="sidebar-menu">
+                <li><a href="#arrays-ds">Arrays</a></li>
+                <li><a href="#linked-list">Linked Lists</a></li>
+                <li><a href="#stack">Stack</a></li>
+                <li><a href="#queue">Queue</a></li>
+                <li><a href="#trees">Trees</a></li>
+                <li><a href="#graphs">Graphs</a></li>
+                <li><a href="#searching">Searching Algorithms</a></li>
+                <li><a href="#sorting">Sorting Algorithms</a></li>
+                <li><a href="#hashing">Hashing</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Arrays -->
+            <section id="arrays-ds" class="content-section">
+                <h2>Arrays</h2>
+                <p class="section-intro">An array is a collection of similar data types stored in contiguous memory locations.</p>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-info-circle"></i> Array Properties</h3>
+                    <ul>
+                        <li><strong>Homogeneous:</strong> All elements have the same data type</li>
+                        <li><strong>Contiguous:</strong> Elements are stored in consecutive memory locations</li>
+                        <li><strong>Random Access:</strong> Can access any element using index in O(1) time</li>
+                        <li><strong>Fixed Size:</strong> Size is determined at compile time (in static arrays)</li>
+                    </ul>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-table"></i> Time Complexity</h3>
+                    <table class="complexity-table">
+                        <tr>
+                            <th>Operation</th>
+                            <th>Time Complexity</th>
+                        </tr>
+                        <tr>
+                            <td>Access</td>
+                            <td>O(1)</td>
+                        </tr>
+                        <tr>
+                            <td>Search</td>
+                            <td>O(n)</td>
+                        </tr>
+                        <tr>
+                            <td>Insertion</td>
+                            <td>O(n)</td>
+                        </tr>
+                        <tr>
+                            <td>Deletion</td>
+                            <td>O(n)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="exam-questions">
+                    <h3><i class="fas fa-question-circle"></i> Exam Questions</h3>
+                    
+                    <div class="question-item">
+                        <h4>2 Marks Question</h4>
+                        <p><strong>Q:</strong> Why are arrays called random access data structures?</p>
+                        <p><strong>A:</strong> Arrays allow direct access to any element using its index in constant time O(1), without traversing from the beginning.</p>
+                    </div>
+
+                    <div class="question-item">
+                        <h4>10 Marks Question</h4>
+                        <p><strong>Q:</strong> Write a C program to find the second largest element in an array.</p>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n, i, max, second_max;
+    printf("Enter array size: ");
+    scanf("%d", &n);
+    
+    int arr[n];
+    printf("Enter array elements: ");
+    for(i = 0; i &lt; n; i++) {
+        scanf("%d", &arr[i]);
+    }
+    
+    max = second_max = -9999;
+    for(i = 0; i &lt; n; i++) {
+        if(arr[i] &gt; max) {
+            second_max = max;
+            max = arr[i];
+        }
+        else if(arr[i] &gt; second_max && arr[i] != max) {
+            second_max = arr[i];
+        }
+    }
+    
+    printf("Second Largest: %d\n", second_max);
+    return 0;
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Linked Lists -->
+            <section id="linked-list" class="content-section">
+                <h2>Linked Lists</h2>
+                <p class="section-intro">A linked list is a linear data structure where elements are stored in nodes, and each node contains a reference to the next node.</p>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-link"></i> Node Structure</h3>
+                    <pre><code class="language-c">struct Node {
+    int data;
+    struct Node *next;
+};</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-image"></i> Linked List Visualization</h3>
+                    <div class="linked-list-viz">
+                        <div class="node">
+                            <span class="data">10</span>
+                            <span class="pointer">→</span>
+                        </div>
+                        <div class="node">
+                            <span class="data">20</span>
+                            <span class="pointer">→</span>
+                        </div>
+                        <div class="node">
+                            <span class="data">30</span>
+                            <span class="pointer">→</span>
+                        </div>
+                        <div class="null-ptr">NULL</div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> Insert at Beginning</h3>
+                    <pre><code class="language-c">struct Node* insertAtBeginning(struct Node *head, int data) {
+    struct Node *newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->next = head;
+    return newNode;
+}</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-table"></i> Time Complexity</h3>
+                    <table class="complexity-table">
+                        <tr>
+                            <th>Operation</th>
+                            <th>Time Complexity</th>
+                        </tr>
+                        <tr>
+                            <td>Access</td>
+                            <td>O(n)</td>
+                        </tr>
+                        <tr>
+                            <td>Search</td>
+                            <td>O(n)</td>
+                        </tr>
+                        <tr>
+                            <td>Insertion at Beginning</td>
+                            <td>O(1)</td>
+                        </tr>
+                        <tr>
+                            <td>Deletion</td>
+                            <td>O(n)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-lightbulb"></i> Advantages vs Disadvantages</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <h4>✅ Advantages</h4>
+                            <ul>
+                                <li>Dynamic size</li>
+                                <li>Efficient insertion/deletion</li>
+                                <li>No memory wastage</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>❌ Disadvantages</h4>
+                            <ul>
+                                <li>No random access</li>
+                                <li>Extra memory for pointers</li>
+                                <li>Cache unfriendly</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stack -->
+            <section id="stack" class="content-section">
+                <h2>Stack (LIFO)</h2>
+                <p class="section-intro">A stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle.</p>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-layer-group"></i> Stack Visualization</h3>
+                    <div class="stack-viz">
+                        <div class="stack-item">30 ← TOP</div>
+                        <div class="stack-item">20</div>
+                        <div class="stack-item">10</div>
+                        <div class="stack-base">BASE</div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> Stack Operations</h3>
+                    <pre><code class="language-c">// Push - O(1)
+void push(int data) {
+    if(top == SIZE - 1) {
+        printf("Stack Overflow\n");
+        return;
+    }
+    stack[++top] = data;
+}
+
+// Pop - O(1)
+int pop() {
+    if(top == -1) {
+        printf("Stack Underflow\n");
+        return -1;
+    }
+    return stack[top--];
+}</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-lightbulb"></i> Stack Applications</h3>
+                    <ul>
+                        <li>Expression evaluation (Infix to Postfix)</li>
+                        <li>Function call stack</li>
+                        <li>Undo/Redo operations</li>
+                        <li>Balanced parenthesis checking</li>
+                        <li>Depth-First Search (DFS)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Queue -->
+            <section id="queue" class="content-section">
+                <h2>Queue (FIFO)</h2>
+                <p class="section-intro">A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle.</p>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-arrow-right"></i> Queue Visualization</h3>
+                    <div class="queue-viz">
+                        <div class="queue-item">10 ← FRONT</div>
+                        <div class="queue-item">20</div>
+                        <div class="queue-item">30 ← REAR</div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> Queue Operations</h3>
+                    <pre><code class="language-c">// Enqueue - O(1)
+void enqueue(int data) {
+    if(rear == SIZE - 1) {
+        printf("Queue Overflow\n");
+        return;
+    }
+    queue[++rear] = data;
+}
+
+// Dequeue - O(1)
+int dequeue() {
+    if(front > rear) {
+        printf("Queue Underflow\n");
+        return -1;
+    }
+    return queue[front++];
+}</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-lightbulb"></i> Queue Applications</h3>
+                    <ul>
+                        <li>CPU scheduling</li>
+                        <li>Printer queue</li>
+                        <li>Breadth-First Search (BFS)</li>
+                        <li>Traffic flow</li>
+                        <li>Message queues</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Trees -->
+            <section id="trees" class="content-section">
+                <h2>Trees</h2>
+                <p class="section-intro">A tree is a non-linear hierarchical data structure consisting of nodes with parent-child relationships.</p>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-tree"></i> Tree Node Structure</h3>
+                    <pre><code class="language-c">struct TreeNode {
+    int data;
+    struct TreeNode *left;
+    struct TreeNode *right;
+};</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-image"></i> Binary Tree Example</h3>
+                    <div class="tree-viz">
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div style="display: inline-block; padding: 10px; border: 2px solid #06b6d4; border-radius: 50%; width: 40px; height: 40px; line-height: 20px;">1</div>
+                            <div style="display: flex; justify-content: center; gap: 60px; margin-top: 20px;">
+                                <div>
+                                    <div style="display: inline-block; padding: 10px; border: 2px solid #06b6d4; border-radius: 50%; width: 40px; height: 40px; line-height: 20px;">2</div>
+                                    <div style="display: flex; justify-content: center; gap: 20px; margin-top: 15px;">
+                                        <div style="display: inline-block; padding: 10px; border: 2px solid #06b6d4; border-radius: 50%; width: 40px; height: 40px; line-height: 20px;">4</div>
+                                        <div style="display: inline-block; padding: 10px; border: 2px solid #06b6d4; border-radius: 50%; width: 40px; height: 40px; line-height: 20px;">5</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display: inline-block; padding: 10px; border: 2px solid #06b6d4; border-radius: 50%; width: 40px; height: 40px; line-height: 20px;">3</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> Tree Traversals</h3>
+                    <div class="traversal-types">
+                        <div class="traversal-item">
+                            <h4>Inorder (Left, Root, Right)</h4>
+                            <p>Output: 4, 2, 5, 1, 3</p>
+                        </div>
+                        <div class="traversal-item">
+                            <h4>Preorder (Root, Left, Right)</h4>
+                            <p>Output: 1, 2, 4, 5, 3</p>
+                        </div>
+                        <div class="traversal-item">
+                            <h4>Postorder (Left, Right, Root)</h4>
+                            <p>Output: 4, 5, 2, 3, 1</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-lightbulb"></i> Binary Search Tree (BST)</h3>
+                    <ul>
+                        <li>Left child < Parent < Right child</li>
+                        <li>Search, Insert, Delete: Average O(log n)</li>
+                        <li>Worst case: O(n) for skewed tree</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Graphs -->
+            <section id="graphs" class="content-section">
+                <h2>Graphs</h2>
+                <p class="section-intro">A graph is a non-linear data structure consisting of vertices (nodes) and edges connecting them.</p>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-project-diagram"></i> Graph Types</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <h4>Directed Graph</h4>
+                            <p>Edges have direction (A → B)</p>
+                        </div>
+                        <div>
+                            <h4>Undirected Graph</h4>
+                            <p>Edges have no direction (A — B)</p>
+                        </div>
+                        <div>
+                            <h4>Weighted Graph</h4>
+                            <p>Edges have weights/costs</p>
+                        </div>
+                        <div>
+                            <h4>Unweighted Graph</h4>
+                            <p>Edges have no weights</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> Graph Representation</h3>
+                    <pre><code class="language-c">// Adjacency List
+struct Node {
+    int vertex;
+    struct Node *next;
+};
+
+struct Graph {
+    int vertices;
+    struct Node **adjList;
+};
+
+// Adjacency Matrix
+int adjMatrix[MAX][MAX];</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-lightbulb"></i> Graph Algorithms</h3>
+                    <ul>
+                        <li><strong>BFS (Breadth-First Search)</strong> - O(V + E)</li>
+                        <li><strong>DFS (Depth-First Search)</strong> - O(V + E)</li>
+                        <li><strong>Dijkstra's Algorithm</strong> - O(V²)</li>
+                        <li><strong>Floyd-Warshall</strong> - O(V³)</li>
+                        <li><strong>Kruskal's Algorithm</strong> - O(E log E)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Searching -->
+            <section id="searching" class="content-section">
+                <h2>Searching Algorithms</h2>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-search"></i> Linear Search</h3>
+                    <pre><code class="language-c">int linearSearch(int arr[], int n, int key) {
+    for(int i = 0; i &lt; n; i++) {
+        if(arr[i] == key)
+            return i;
+    }
+    return -1;
+}
+// Time Complexity: O(n)</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> Binary Search</h3>
+                    <pre><code class="language-c">int binarySearch(int arr[], int n, int key) {
+    int low = 0, high = n - 1;
+    while(low &lt;= high) {
+        int mid = (low + high) / 2;
+        if(arr[mid] == key)
+            return mid;
+        else if(arr[mid] &lt; key)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+    return -1;
+}
+// Time Complexity: O(log n)</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-table"></i> Comparison</h3>
+                    <table class="complexity-table">
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Time Complexity</th>
+                            <th>Space</th>
+                            <th>Requirement</th>
+                        </tr>
+                        <tr>
+                            <td>Linear Search</td>
+                            <td>O(n)</td>
+                            <td>O(1)</td>
+                            <td>None</td>
+                        </tr>
+                        <tr>
+                            <td>Binary Search</td>
+                            <td>O(log n)</td>
+                            <td>O(1)</td>
+                            <td>Sorted Array</td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Sorting -->
+            <section id="sorting" class="content-section">
+                <h2>Sorting Algorithms</h2>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> Bubble Sort</h3>
+                    <pre><code class="language-c">void bubbleSort(int arr[], int n) {
+    for(int i = 0; i &lt; n-1; i++) {
+        for(int j = 0; j &lt; n-i-1; j++) {
+            if(arr[j] &gt; arr[j+1]) {
+                int temp = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = temp;
+            }
+        }
+    }
+}
+// Time: O(n²) | Space: O(1)</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> Quick Sort</h3>
+                    <pre><code class="language-c">int partition(int arr[], int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;
+    for(int j = low; j &lt; high; j++) {
+        if(arr[j] &lt; pivot) {
+            i++;
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+    }
+    int temp = arr[i+1];
+    arr[i+1] = arr[high];
+    arr[high] = temp;
+    return i + 1;
+}
+// Time: O(n log n) avg | Space: O(log n)</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-table"></i> Sorting Comparison</h3>
+                    <table class="complexity-table">
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Best</th>
+                            <th>Average</th>
+                            <th>Worst</th>
+                            <th>Space</th>
+                        </tr>
+                        <tr>
+                            <td>Bubble Sort</td>
+                            <td>O(n)</td>
+                            <td>O(n²)</td>
+                            <td>O(n²)</td>
+                            <td>O(1)</td>
+                        </tr>
+                        <tr>
+                            <td>Quick Sort</td>
+                            <td>O(n log n)</td>
+                            <td>O(n log n)</td>
+                            <td>O(n²)</td>
+                            <td>O(log n)</td>
+                        </tr>
+                        <tr>
+                            <td>Merge Sort</td>
+                            <td>O(n log n)</td>
+                            <td>O(n log n)</td>
+                            <td>O(n log n)</td>
+                            <td>O(n)</td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Hashing -->
+            <section id="hashing" class="content-section">
+                <h2>Hashing</h2>
+                <p class="section-intro">Hashing is a technique for mapping large data to small data using hash functions.</p>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-key"></i> Hash Function</h3>
+                    <p>A hash function converts input data to a fixed-size hash value.</p>
+                    <pre><code class="language-c">// Simple modulo hash function
+int hashFunction(int key, int tableSize) {
+    return key % tableSize;
+}</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-lightbulb"></i> Collision Handling</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <h4>Chaining</h4>
+                            <p>Use linked lists for collisions</p>
+                        </div>
+                        <div>
+                            <h4>Open Addressing</h4>
+                            <p>Find next available slot</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-table"></i> Hash Table Performance</h3>
+                    <table class="complexity-table">
+                        <tr>
+                            <th>Operation</th>
+                            <th>Average</th>
+                            <th>Worst</th>
+                        </tr>
+                        <tr>
+                            <td>Search</td>
+                            <td>O(1)</td>
+                            <td>O(n)</td>
+                        </tr>
+                        <tr>
+                            <td>Insert</td>
+                            <td>O(1)</td>
+                            <td>O(n)</td>
+                        </tr>
+                        <tr>
+                            <td>Delete</td>
+                            <td>O(1)</td>
+                            <td>O(n)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-lightbulb"></i> Applications</h3>
+                    <ul>
+                        <li>Symbol tables in compilers</li>
+                        <li>Caching mechanisms</li>
+                        <li>Hash maps and dictionaries</li>
+                        <li>Cryptography</li>
+                        <li>Data integrity checking</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Sidebar: Quick Notes -->
+        <aside class="quick-notes">
+            <h3>Quick Notes</h3>
+            <div class="note-item">
+                <h4>💡 Big O</h4>
+                <p>Always analyze time & space complexity</p>
+            </div>
+            <div class="note-item">
+                <h4>⚠️ Memory</h4>
+                <p>Use dynamic memory wisely with malloc/free</p>
+            </div>
+            <div class="note-item">
+                <h4>🔥 Important</h4>
+                <p>Practice coding each data structure</p>
+            </div>
+            <div class="note-item">
+                <h4>📌 Remember</h4>
+                <p>LIFO for Stack, FIFO for Queue</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CodeStruct Academy</h3>
+                <p>Master Data Structures with expert guidance</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="c-programming.html">C Programming</a></li>
+                    <li><a href="data-structures.html">Data Structures</a></li>
+                    <li><a href="notes.html">Notes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="developer-credit">
+                <p>⚡ Designed & Developed by</p>
+                <h3 class="developer-name">SHAIK LALU BASHA</h3>
+                <p>© 2026 CodeStruct Academy. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <script src="app.js"></script>
+    <script src="animations.js"></script>
+    <script src="darkmode.js"></script>
+</body>
+</html>

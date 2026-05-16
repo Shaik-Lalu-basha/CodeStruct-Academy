@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming - CodeStruct Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>CodeStruct Academy</span>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="c-programming.html" class="active">C Programming</a></li>
+                <li><a href="data-structures.html">Data Structures</a></li>
+                <li><a href="notes.html">Notes</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Floating Developer Badge -->
+    <div class="dev-badge">
+        <i class="fas fa-code"></i> Developed by SHAIK LALU BASHA
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span>C Programming</span>
+    </div>
+
+    <div class="container-main">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h3>C Programming Topics</h3>
+            <ul class="sidebar-menu">
+                <li><a href="#intro-to-c">Introduction to C</a></li>
+                <li><a href="#variables">Variables & Data Types</a></li>
+                <li><a href="#operators">Operators</a></li>
+                <li><a href="#loops">Loops & Control Flow</a></li>
+                <li><a href="#functions">Functions</a></li>
+                <li><a href="#arrays">Arrays & Strings</a></li>
+                <li><a href="#pointers">Pointers</a></li>
+                <li><a href="#structures">Structures & Unions</a></li>
+                <li><a href="#file-handling">File Handling</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Section 1: Introduction to C -->
+            <section id="intro-to-c" class="content-section">
+                <h2>Introduction to C Programming</h2>
+                <p class="section-intro">C is a general-purpose, procedural programming language created by Dennis Ritchie. It's known for its simplicity and efficiency.</p>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-info-circle"></i> What is C?</h3>
+                    <p>C is:</p>
+                    <ul>
+                        <li>A procedural programming language</li>
+                        <li>Simple and efficient</li>
+                        <li>Close to assembly language</li>
+                        <li>Platform independent</li>
+                        <li>Widely used for system software</li>
+                    </ul>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> First C Program</h3>
+                    <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Hello, World!");
+    return 0;
+}</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-play-circle"></i> Output</h3>
+                    <div class="output-box">
+                        <p>Hello, World!</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-lightbulb"></i> Key Concepts</h3>
+                    <div class="concepts">
+                        <div class="concept-item">
+                            <strong>#include &lt;stdio.h&gt;</strong> - Header file for input/output
+                        </div>
+                        <div class="concept-item">
+                            <strong>main()</strong> - Entry point of program
+                        </div>
+                        <div class="concept-item">
+                            <strong>printf()</strong> - Display output
+                        </div>
+                        <div class="concept-item">
+                            <strong>return 0;</strong> - Exit code
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Variables & Data Types -->
+            <section id="variables" class="content-section">
+                <h2>Variables & Data Types</h2>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-database"></i> Data Types in C</h3>
+                    <table class="data-table">
+                        <tr>
+                            <th>Data Type</th>
+                            <th>Size (bytes)</th>
+                            <th>Range</th>
+                            <th>Example</th>
+                        </tr>
+                        <tr>
+                            <td>int</td>
+                            <td>4</td>
+                            <td>-2147483648 to 2147483647</td>
+                            <td>int x = 10;</td>
+                        </tr>
+                        <tr>
+                            <td>float</td>
+                            <td>4</td>
+                            <td>±3.4e-38 to ±3.4e+38</td>
+                            <td>float x = 3.14;</td>
+                        </tr>
+                        <tr>
+                            <td>double</td>
+                            <td>8</td>
+                            <td>±1.7e-308 to ±1.7e+308</td>
+                            <td>double x = 3.14159;</td>
+                        </tr>
+                        <tr>
+                            <td>char</td>
+                            <td>1</td>
+                            <td>-128 to 127</td>
+                            <td>char c = 'A';</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> Variable Declaration Example</h3>
+                    <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int age = 20;
+    float height = 5.9;
+    char grade = 'A';
+    
+    printf("Age: %d\n", age);
+    printf("Height: %.1f\n", height);
+    printf("Grade: %c\n", grade);
+    
+    return 0;
+}</code></pre>
+                </div>
+
+                <div class="exam-questions">
+                    <h3><i class="fas fa-question-circle"></i> Exam Questions</h3>
+                    
+                    <div class="question-item">
+                        <h4>2 Marks Question</h4>
+                        <p><strong>Q:</strong> What is the size of int data type in C?</p>
+                        <p><strong>A:</strong> The size of int is typically 4 bytes (32 bits) on modern systems.</p>
+                    </div>
+
+                    <div class="question-item">
+                        <h4>10 Marks Question</h4>
+                        <p><strong>Q:</strong> Write a program to calculate the area and perimeter of a circle with given radius.</p>
+                        <pre><code class="language-c">#include &lt;stdio.h&gt;
+#define PI 3.14159
+
+int main() {
+    float radius, area, perimeter;
+    
+    printf("Enter radius: ");
+    scanf("%f", &radius);
+    
+    area = PI * radius * radius;
+    perimeter = 2 * PI * radius;
+    
+    printf("Area: %.2f\n", area);
+    printf("Perimeter: %.2f\n", perimeter);
+    
+    return 0;
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Operators -->
+            <section id="operators" class="content-section">
+                <h2>Operators in C</h2>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-plus"></i> Types of Operators</h3>
+                    <div class="operators-grid">
+                        <div class="operator-item">
+                            <strong>Arithmetic</strong>
+                            <p>+, -, *, /, %</p>
+                        </div>
+                        <div class="operator-item">
+                            <strong>Relational</strong>
+                            <p>==, !=, &lt;, &gt;, &lt;=, &gt;=</p>
+                        </div>
+                        <div class="operator-item">
+                            <strong>Logical</strong>
+                            <p>&&, ||, !</p>
+                        </div>
+                        <div class="operator-item">
+                            <strong>Bitwise</strong>
+                            <p>&, |, ^, ~, &lt;&lt;, &gt;&gt;</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> Operators Example</h3>
+                    <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 10, b = 20;
+    
+    printf("Addition: %d\n", a + b);      // 30
+    printf("Subtraction: %d\n", b - a);   // 10
+    printf("Multiplication: %d\n", a * b); // 200
+    printf("Division: %d\n", b / a);      // 2
+    printf("Modulo: %d\n", b % a);        // 0
+    
+    return 0;
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Section 4: Loops -->
+            <section id="loops" class="content-section">
+                <h2>Loops & Control Flow</h2>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-repeat"></i> Types of Loops</h3>
+                    <div class="loops-container">
+                        <div class="loop-type">
+                            <h4>For Loop</h4>
+                            <pre><code class="language-c">for(int i=0; i&lt;5; i++) {
+    printf("%d ", i);
+}</code></pre>
+                        </div>
+                        <div class="loop-type">
+                            <h4>While Loop</h4>
+                            <pre><code class="language-c">int i = 0;
+while(i &lt; 5) {
+    printf("%d ", i);
+    i++;
+}</code></pre>
+                        </div>
+                        <div class="loop-type">
+                            <h4>Do-While Loop</h4>
+                            <pre><code class="language-c">int i = 0;
+do {
+    printf("%d ", i);
+    i++;
+} while(i &lt; 5);</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-diagram-project"></i> Flowchart: Simple For Loop</h3>
+                    <div class="flowchart">
+                        <div class="flowchart-box start">START</div>
+                        <div class="flowchart-arrow">↓</div>
+                        <div class="flowchart-box">i = 0</div>
+                        <div class="flowchart-arrow">↓</div>
+                        <div class="flowchart-box decision">i < 5?</div>
+                        <div style="display: flex; gap: 20px; justify-content: center; margin: 10px 0;">
+                            <div>
+                                <div class="flowchart-arrow" style="width: 50px;">YES ↓</div>
+                                <div class="flowchart-box">Print i</div>
+                                <div class="flowchart-arrow">↓</div>
+                                <div class="flowchart-box">i++</div>
+                            </div>
+                            <div class="flowchart-arrow" style="margin-top: 20px;">NO →</div>
+                        </div>
+                        <div class="flowchart-box end">END</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Functions -->
+            <section id="functions" class="content-section">
+                <h2>Functions in C</h2>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-cube"></i> Function Basics</h3>
+                    <pre><code class="language-c">return_type function_name(parameters) {
+    // Function body
+    return value;
+}</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> Function Example</h3>
+                    <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+// Function declaration
+int add(int a, int b);
+
+// Function call
+int main() {
+    int result = add(5, 3);
+    printf("Result: %d\n", result);
+    return 0;
+}
+
+// Function definition
+int add(int a, int b) {
+    return a + b;
+}</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-lightbulb"></i> Key Points</h3>
+                    <ul>
+                        <li>Functions promote code reusability</li>
+                        <li>Functions make programs modular</li>
+                        <li>Return type specifies what type of value the function returns</li>
+                        <li>Parameters are optional</li>
+                        <li>A function can return at most one value</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 6: Arrays -->
+            <section id="arrays" class="content-section">
+                <h2>Arrays & Strings</h2>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-list"></i> Array Declaration</h3>
+                    <pre><code class="language-c">// 1D Array
+int arr[5] = {1, 2, 3, 4, 5};
+
+// 2D Array
+int matrix[3][3] = {
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 9}
+};</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> Array Traversal Example</h3>
+                    <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    
+    for(int i = 0; i &lt; 5; i++) {
+        printf("arr[%d] = %d\n", i, arr[i]);
+    }
+    
+    return 0;
+}</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-keyboard"></i> String in C</h3>
+                    <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    char str[20] = "Hello, World!";
+    
+    printf("String: %s\n", str);
+    printf("Length: %d\n", strlen(str));
+    
+    return 0;
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Section 7: Pointers -->
+            <section id="pointers" class="content-section">
+                <h2>Pointers</h2>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-link"></i> Understanding Pointers</h3>
+                    <p>A pointer is a variable that stores the memory address of another variable.</p>
+                    <div class="pointer-diagram">
+                        <div class="pointer-box">
+                            <p><strong>Variable:</strong></p>
+                            <p>int x = 10;</p>
+                            <p><em>Address: 1000</em></p>
+                        </div>
+                        <div class="pointer-box">
+                            <p><strong>Pointer:</strong></p>
+                            <p>int *ptr = &x;</p>
+                            <p><em>Stores: 1000</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> Pointer Example</h3>
+                    <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int x = 10;
+    int *ptr = &x;  // pointer to x
+    
+    printf("Value of x: %d\n", x);
+    printf("Address of x: %p\n", &x);
+    printf("Value at ptr: %d\n", *ptr);
+    
+    return 0;
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Section 8: Structures -->
+            <section id="structures" class="content-section">
+                <h2>Structures & Unions</h2>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-box"></i> Structure Definition</h3>
+                    <pre><code class="language-c">struct Student {
+    int roll_no;
+    char name[50];
+    float gpa;
+};</code></pre>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> Using Structures</h3>
+                    <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+struct Student {
+    int roll_no;
+    char name[50];
+    float gpa;
+};
+
+int main() {
+    struct Student s1;
+    s1.roll_no = 101;
+    strcpy(s1.name, "John");
+    s1.gpa = 8.5;
+    
+    printf("Roll: %d\n", s1.roll_no);
+    printf("Name: %s\n", s1.name);
+    printf("GPA: %.2f\n", s1.gpa);
+    
+    return 0;
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Section 9: File Handling -->
+            <section id="file-handling" class="content-section">
+                <h2>File Handling</h2>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-file"></i> File Operations</h3>
+                    <div class="file-ops">
+                        <div class="file-op">
+                            <strong>fopen()</strong> - Open file
+                        </div>
+                        <div class="file-op">
+                            <strong>fclose()</strong> - Close file
+                        </div>
+                        <div class="file-op">
+                            <strong>fread()</strong> - Read file
+                        </div>
+                        <div class="file-op">
+                            <strong>fwrite()</strong> - Write file
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-code"></i> File Reading Example</h3>
+                    <pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    FILE *file = fopen("data.txt", "r");
+    
+    if (file == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+    
+    char buffer[100];
+    while (fgets(buffer, sizeof(buffer), file)) {
+        printf("%s", buffer);
+    }
+    
+    fclose(file);
+    return 0;
+}</code></pre>
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Sidebar: Quick Notes -->
+        <aside class="quick-notes">
+            <h3>Quick Notes</h3>
+            <div class="note-item">
+                <h4>💡 Tip</h4>
+                <p>Use meaningful variable names for better code readability</p>
+            </div>
+            <div class="note-item">
+                <h4>⚠️ Common Mistake</h4>
+                <p>Don't forget semicolons at the end of statements</p>
+            </div>
+            <div class="note-item">
+                <h4>🔥 Important</h4>
+                <p>Always initialize arrays before using them</p>
+            </div>
+            <div class="note-item">
+                <h4>📌 Remember</h4>
+                <p>Arrays are 0-indexed in C</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CodeStruct Academy</h3>
+                <p>Master C Programming and Data Structures easily</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="c-programming.html">C Programming</a></li>
+                    <li><a href="data-structures.html">Data Structures</a></li>
+                    <li><a href="notes.html">Notes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="developer-credit">
+                <p>⚡ Designed & Developed by</p>
+                <h3 class="developer-name">SHAIK LALU BASHA</h3>
+                <p>© 2026 CodeStruct Academy. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <script src="app.js"></script>
+    <script src="animations.js"></script>
+    <script src="darkmode.js"></script>
+</body>
+</html>

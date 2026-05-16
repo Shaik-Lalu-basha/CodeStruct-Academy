@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes & Resources - CodeStruct Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>CodeStruct Academy</span>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="c-programming.html">C Programming</a></li>
+                <li><a href="data-structures.html">Data Structures</a></li>
+                <li><a href="notes.html" class="active">Notes</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Floating Developer Badge -->
+    <div class="dev-badge">
+        <i class="fas fa-code"></i> Developed by SHAIK LALU BASHA
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span>Notes</span>
+    </div>
+
+    <div class="container">
+        <section class="notes-page">
+            <h1><i class="fas fa-book"></i> Study Notes & Resources</h1>
+            <p class="section-subtitle">View comprehensive study materials for your exams</p>
+
+            <!-- C Programming Notes -->
+            <div class="notes-category">
+                <h2><i class="fas fa-code"></i> C Programming Notes</h2>
+                <div class="notes-grid">
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">📝</div>
+                        <h3>Basics & Syntax</h3>
+                        <p>Variables, data types, operators, and basic syntax</p>
+                        <button class="btn btn-secondary" onclick="openModal('c-basics', 'Basics & Syntax')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">🔄</div>
+                        <h3>Control Flow</h3>
+                        <p>If-else, loops, switch statements with examples</p>
+                        <button class="btn btn-secondary" onclick="openModal('c-control-flow', 'Control Flow')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">📚</div>
+                        <h3>Functions & Arrays</h3>
+                        <p>Function declarations, recursion, array operations</p>
+                        <button class="btn btn-secondary" onclick="openModal('c-functions-arrays', 'Functions & Arrays')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">🔗</div>
+                        <h3>Pointers & Strings</h3>
+                        <p>Pointer basics, string manipulation, dynamic memory</p>
+                        <button class="btn btn-secondary" onclick="openModal('c-pointers-strings', 'Pointers & Strings')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">📦</div>
+                        <h3>Structures & Files</h3>
+                        <p>Structures, unions, file I/O operations</p>
+                        <button class="btn btn-secondary" onclick="openModal('c-structures-files', 'Structures & Files')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">❓</div>
+                        <h3>Interview Questions</h3>
+                        <p>50+ frequently asked C interview questions with answers</p>
+                        <button class="btn btn-secondary" onclick="openModal('c-interview', 'Interview Questions')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Structures Notes -->
+            <div class="notes-category">
+                <h2><i class="fas fa-sitemap"></i> Data Structures Notes</h2>
+                <div class="notes-grid">
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">📋</div>
+                        <h3>Arrays & Lists</h3>
+                        <p>Array operations, linked lists, circular lists</p>
+                        <button class="btn btn-secondary" onclick="openModal('ds-arrays', 'Arrays & Lists')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">📚</div>
+                        <h3>Stack & Queue</h3>
+                        <p>Stack operations, queues, deques with implementations</p>
+                        <button class="btn btn-secondary" onclick="openModal('ds-stack-queue', 'Stack & Queue')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">🌳</div>
+                        <h3>Trees</h3>
+                        <p>Binary trees, BST, AVL trees, tree traversals</p>
+                        <button class="btn btn-secondary" onclick="openModal('ds-trees', 'Trees')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">🕸️</div>
+                        <h3>Graphs</h3>
+                        <p>Graph representations, BFS, DFS, shortest paths</p>
+                        <button class="btn btn-secondary" onclick="openModal('ds-graphs', 'Graphs')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">🔍</div>
+                        <h3>Searching & Sorting</h3>
+                        <p>Linear search, binary search, all sorting algorithms</p>
+                        <button class="btn btn-secondary" onclick="openModal('ds-search-sort', 'Searching & Sorting')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">🔑</div>
+                        <h3>Hashing & Advanced</h3>
+                        <p>Hash tables, collision handling, dynamic programming</p>
+                        <button class="btn btn-secondary" onclick="openModal('ds-hashing', 'Hashing & Advanced')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exam Questions -->
+            <div class="notes-category">
+                <h2><i class="fas fa-question-circle"></i> Exam Papers & Solutions</h2>
+                <div class="notes-grid">
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">📄</div>
+                        <h3>2 Marks Questions</h3>
+                        <p>100+ 2-mark questions with quick answers</p>
+                        <button class="btn btn-secondary" onclick="openModal('exam-2marks', '2 Marks Questions')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">📄</div>
+                        <h3>10 Marks Questions</h3>
+                        <p>50+ 10-mark descriptive questions with solutions</p>
+                        <button class="btn btn-secondary" onclick="openModal('exam-10marks', '10 Marks Questions')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">📄</div>
+                        <h3>Previous Papers</h3>
+                        <p>5 years' previous exam papers with solutions</p>
+                        <button class="btn btn-secondary" onclick="openModal('exam-previous', 'Previous Papers')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">📄</div>
+                        <h3>Quick Revision</h3>
+                        <p>One-page quick revision notes for last-minute prep</p>
+                        <button class="btn btn-secondary" onclick="openModal('exam-revision', 'Quick Revision')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">📄</div>
+                        <h3>Flowchart Collection</h3>
+                        <p>All important flowcharts and diagrams</p>
+                        <button class="btn btn-secondary" onclick="openModal('exam-flowcharts', 'Flowchart Collection')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+
+                    <div class="note-card" data-aos="fade-up">
+                        <div class="note-icon">📄</div>
+                        <h3>Cheat Sheet</h3>
+                        <p>Comprehensive single-page cheat sheet</p>
+                        <button class="btn btn-secondary" onclick="openModal('exam-cheatsheet', 'Cheat Sheet')">
+                            <i class="fas fa-eye"></i> View Notes
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Revision -->
+            <section class="quick-revision">
+                <h2><i class="fas fa-bolt"></i> Quick Revision Topics</h2>
+                <div class="revision-grid">
+                    <div class="revision-item">
+                        <h4>Key Concepts</h4>
+                        <ul>
+                            <li>Array indexing starts from 0</li>
+                            <li>LIFO for Stack, FIFO for Queue</li>
+                            <li>Big O: Time & Space Complexity</li>
+                            <li>Pointer = Address operator (&)</li>
+                            <li>Dereference = Value operator (*)</li>
+                        </ul>
+                    </div>
+                    <div class="revision-item">
+                        <h4>Common Mistakes</h4>
+                        <ul>
+                            <li>Forgetting semicolons in C</li>
+                            <li>Off-by-one errors in loops</li>
+                            <li>Memory leaks with malloc/free</li>
+                            <li>Uninitialized variables</li>
+                            <li>Buffer overflow in strings</li>
+                        </ul>
+                    </div>
+                    <div class="revision-item">
+                        <h4>Time Complexities</h4>
+                        <ul>
+                            <li>Linear Search: O(n)</li>
+                            <li>Binary Search: O(log n)</li>
+                            <li>Bubble Sort: O(n²)</li>
+                            <li>Quick Sort: O(n log n)</li>
+                            <li>Hash Table: O(1) avg</li>
+                        </ul>
+                    </div>
+                    <div class="revision-item">
+                        <h4>Important Functions</h4>
+                        <ul>
+                            <li>malloc() - Dynamic memory</li>
+                            <li>free() - Release memory</li>
+                            <li>strcpy() - String copy</li>
+                            <li>strlen() - String length</li>
+                            <li>sizeof() - Size of variable</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CodeStruct Academy</h3>
+                <p>Your complete study companion for DSA & C</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="c-programming.html">C Programming</a></li>
+                    <li><a href="data-structures.html">Data Structures</a></li>
+                    <li><a href="notes.html">Notes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="developer-credit">
+                <p>⚡ Designed & Developed by</p>
+                <h3 class="developer-name">SHAIK LALU BASHA</h3>
+                <p>© 2026 CodeStruct Academy. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="animations.js"></script>
+    <script src="darkmode.js"></script>
+</body>
+</html>
